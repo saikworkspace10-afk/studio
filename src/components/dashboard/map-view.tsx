@@ -43,6 +43,8 @@ const Markers = memo(function Markers({ sites }: { sites: SiteKpi[] }) {
   );
 });
 
+// This component renders the map shell. It is memoized and will never re-render
+// because it has no props and its children are passed directly through.
 const MapRenderer = memo(function MapRenderer({ children }: { children: React.ReactNode }) {
   return (
     <MapContainer scrollWheelZoom={true} className="h-full w-full z-0" center={[20.5937, 78.9629]} zoom={5}>
@@ -58,10 +60,11 @@ const MapRenderer = memo(function MapRenderer({ children }: { children: React.Re
 const MapView = memo(function MapView({ region, sites }: MapViewProps) {
   const [isClient, setIsClient] = useState(false);
 
+  // This ensures the component only renders on the client side.
   useEffect(() => {
     setIsClient(true);
   }, []);
-  
+
   const center: [number, number] = useMemo(() => region === 'All'
     ? [20.5937, 78.9629]
     : [regionCenters[region].lat, regionCenters[region].lon], [region]);
@@ -69,6 +72,7 @@ const MapView = memo(function MapView({ region, sites }: MapViewProps) {
   const zoom = useMemo(() => region === 'All' ? 5 : regionCenters[region].zoom, [region]);
   
   if (!isClient) {
+    // Show a placeholder or skeleton while server-rendering or before the client has mounted.
     return (
         <div className="h-full w-full bg-muted animate-pulse"></div>
     );
@@ -77,6 +81,7 @@ const MapView = memo(function MapView({ region, sites }: MapViewProps) {
   return (
     <div className="h-full w-full">
         <MapRenderer>
+          {/* These components are dynamic and will update the map without re-initializing it */}
           <ChangeView center={center} zoom={zoom} />
           <Markers sites={sites} />
         </MapRenderer>
