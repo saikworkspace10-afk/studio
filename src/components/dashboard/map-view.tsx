@@ -1,16 +1,14 @@
 'use client';
 import 'leaflet/dist/leaflet.css';
-import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
+import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
 import type { Region, SiteKpi } from '@/types';
 import L from 'leaflet';
-import { useMemo, memo, useState, useEffect } from 'react';
+import { useEffect, useRef, useState, memo } from 'react';
 
-const icon = L.icon({ iconUrl: "/marker-icon.png", iconSize: [25, 41], iconAnchor: [12, 41] });
-
-interface MapViewProps {
-  region: Region;
-  sites: SiteKpi[];
-}
+// Default icon fix
+import 'leaflet/dist/images/marker-shadow.png';
+import 'leaflet/dist/images/marker-icon.png';
+import 'leaflet/dist/images/marker-icon-2x.png';
 
 const regionCenters: Record<Exclude<Region, 'All'>, { lat: number, lon: number, zoom: number }> = {
   Hyderabad_CBD: { lat: 17.385, lon: 78.4867, zoom: 12 },
@@ -19,93 +17,80 @@ const regionCenters: Record<Exclude<Region, 'All'>, { lat: number, lon: number, 
   Delhi_CP: { lat: 28.6304, lon: 77.2177, zoom: 13 },
 };
 
-function ChangeView({ center, zoom }: { center: [number, number], zoom: number }) {
-  const map = useMap();
-  useEffect(() => {
-    map.setView(center, zoom);
-  }, [center, zoom, map]);
-  return null;
+const createIcon = (color: string) => L.icon({
+  iconUrl: `https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-${color}.png`,
+  shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',
+  iconSize: [25, 41],
+  iconAnchor: [12, 41],
+  popupAnchor: [1, -34],
+  shadowSize: [41, 41]
+});
+
+const redIcon = createIcon('red');
+const orangeIcon = createIcon('orange');
+const greenIcon = createIcon('green');
+
+interface MapViewProps {
+  region: Region;
+  sites: SiteKpi[];
 }
 
-const Markers = memo(function Markers({ sites }: { sites: SiteKpi[] }) {
-  const getMarkerColor = (prb: number) => {
-    if (prb > 85) return 'red';
-    if (prb > 60) return 'orange';
-    return 'green';
-  };
-  
-  const createIcon = (color: string) => L.icon({
-    iconUrl: `https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-${color}.png`,
-    shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',
-    iconSize: [25, 41],
-    iconAnchor: [12, 41],
-    popupAnchor: [1, -34],
-    shadowSize: [41, 41]
-  });
+const MapView = ({ region, sites }: MapViewProps) => {
+  const mapRef = useRef<HTMLDivElement>(null);
+  const [map, setMap] = useState<L.Map | null>(null);
+  const markersRef = useRef<L.Marker[]>([]);
 
-  const redIcon = createIcon('red');
-  const orangeIcon = createIcon('orange');
-  const greenIcon = createIcon('green');
-
-  return (
-    <>
-      {sites.map(site => (
-        <Marker 
-          key={site.site_id} 
-          position={[site.lat, site.lon]} 
-          icon={
-            site.prb_util_percent > 85 ? redIcon :
-            site.prb_util_percent > 60 ? orangeIcon : greenIcon
-          }
-        >
-          <Popup>
-            <b>{site.site_id}</b><br/>
-            PRB Utilization: {site.prb_util_percent.toFixed(1)}%<br/>
-            {site.is_anomalous ? 'Status: Anomalous' : 'Status: Normal'}
-          </Popup>
-        </Marker>
-      ))}
-    </>
-  );
-});
-
-const MapRenderer = memo(function MapRenderer({ children }: { children: React.ReactNode }) {
-  return (
-    <MapContainer scrollWheelZoom={true} className="h-full w-full z-0" center={[20.5937, 78.9629]} zoom={5}>
-      <TileLayer
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-      />
-      {children}
-    </MapContainer>
-  );
-});
-
-const MapView = memo(function MapView({ region, sites }: MapViewProps) {
-  const [isClient, setIsClient] = useState(false);
-
+  // Initialize map
   useEffect(() => {
-    setIsClient(true);
-  }, []);
+    if (mapRef.current && !map) {
+      const mapInstance = L.map(mapRef.current, {
+        center: [20.5937, 78.9629],
+        zoom: 5,
+        scrollWheelZoom: true,
+      });
 
-  const center: [number, number] = useMemo(() => region === 'All'
-    ? [20.5937, 78.9629]
-    : [regionCenters[region].lat, regionCenters[region].lon], [region]);
-  
-  const zoom = useMemo(() => region === 'All' ? 5 : regionCenters[region].zoom, [region]);
-  
-  if (!isClient) {
-    return <div className="h-full w-full bg-muted animate-pulse rounded-lg"></div>;
-  }
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+      }).addTo(mapInstance);
+      
+      setMap(mapInstance);
+    }
+  }, [map]);
 
-  return (
-    <div className="h-full w-full">
-        <MapRenderer>
-          <ChangeView center={center} zoom={zoom} />
-          <Markers sites={sites} />
-        </MapRenderer>
-    </div>
-  );
-});
+  // Update view when region changes
+  useEffect(() => {
+    if (map) {
+      if (region === 'All') {
+        map.setView([20.5937, 78.9629], 5);
+      } else {
+        const { lat, lon, zoom } = regionCenters[region];
+        map.setView([lat, lon], zoom);
+      }
+    }
+  }, [region, map]);
+
+  // Update markers when sites change
+  useEffect(() => {
+    if (map) {
+      // Clear existing markers
+      markersRef.current.forEach(marker => marker.remove());
+      markersRef.current = [];
+
+      // Add new markers
+      sites.forEach(site => {
+        const icon = site.prb_util_percent > 85 ? redIcon :
+                     site.prb_util_percent > 60 ? orangeIcon : greenIcon;
+        
+        const marker = L.marker([site.lat, site.lon], { icon })
+          .addTo(map)
+          .bindPopup(`<b>${site.site_id}</b><br/>PRB Utilization: ${site.prb_util_percent.toFixed(1)}%<br/>${site.is_anomalous ? 'Status: Anomalous' : 'Status: Normal'}`);
+        
+        markersRef.current.push(marker);
+      });
+    }
+  }, [sites, map]);
+
+  return <div ref={mapRef} className="h-full w-full z-0" />;
+};
 
 export default MapView;
