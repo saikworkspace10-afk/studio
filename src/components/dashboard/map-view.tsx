@@ -99,7 +99,7 @@ const MapView = memo(function MapView({ region, sites }: MapViewProps) {
   }
 
   return (
-    <div className="h-full w-full rounded-lg overflow-hidden">
+    <div className="h-full w-full">
         <MapRenderer>
           <ChangeView center={center} zoom={zoom} />
           <Markers sites={sites} />

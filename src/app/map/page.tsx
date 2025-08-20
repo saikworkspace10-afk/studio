@@ -1,8 +1,7 @@
 'use client';
 import { useState, useMemo, useEffect } from 'react';
 import dynamic from 'next/dynamic';
-import { SidebarProvider, Sidebar, SidebarInset } from '@/components/ui/sidebar';
-import AppSidebar from '@/components/layout/sidebar';
+import { SidebarInset } from '@/components/ui/sidebar';
 import AppHeader from '@/components/layout/header';
 import { generateKpiData } from '@/lib/mock-data';
 import type { Region, SiteKpi } from '@/types';
@@ -28,10 +27,6 @@ export default function MapPage() {
   }, [region, kpiData]);
 
   return (
-    <SidebarProvider>
-      <Sidebar>
-        <AppSidebar />
-      </Sidebar>
       <SidebarInset>
         <div className="flex h-full flex-col">
           <AppHeader region={region} setRegion={setRegion} />
@@ -40,6 +35,5 @@ export default function MapPage() {
           </main>
         </div>
       </SidebarInset>
-    </SidebarProvider>
   );
 }

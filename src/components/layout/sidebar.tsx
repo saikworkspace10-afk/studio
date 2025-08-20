@@ -1,6 +1,7 @@
 'use client';
 
 import {
+  Sidebar,
   SidebarHeader,
   SidebarContent,
   SidebarMenu,
@@ -24,7 +25,7 @@ export default function AppSidebar() {
   const pathname = usePathname();
 
   return (
-    <>
+    <Sidebar>
       <SidebarHeader>
         <div className="flex items-center gap-2">
           <Bot className="h-8 w-8 text-primary" />
@@ -101,6 +102,6 @@ export default function AppSidebar() {
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarFooter>
-    </>
+    </Sidebar>
   );
 }
