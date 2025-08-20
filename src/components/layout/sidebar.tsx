@@ -36,9 +36,8 @@ export default function AppSidebar() {
       <SidebarContent className="p-2">
         <SidebarMenu>
           <SidebarMenuItem>
-            <Link href="/" passHref legacyBehavior>
+            <Link href="/">
               <SidebarMenuButton
-                as="a"
                 isActive={pathname === '/'}
                 tooltip="Dashboard"
               >
@@ -48,8 +47,8 @@ export default function AppSidebar() {
             </Link>
           </SidebarMenuItem>
           <SidebarMenuItem>
-             <Link href="/anomalies" passHref legacyBehavior>
-              <SidebarMenuButton as="a" isActive={pathname === '/anomalies'} tooltip="Anomalies">
+             <Link href="/anomalies">
+              <SidebarMenuButton isActive={pathname === '/anomalies'} tooltip="Anomalies">
                 <AlertTriangle />
                 <span>Anomalies</span>
               </SidebarMenuButton>
