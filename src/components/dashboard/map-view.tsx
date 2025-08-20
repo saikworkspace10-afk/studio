@@ -29,20 +29,17 @@ const redIcon = createIcon('red');
 const orangeIcon = createIcon('orange');
 const greenIcon = createIcon('green');
 
-interface MapViewProps {
-  region: Region;
-  sites: SiteKpi[];
+interface MapContainerWrapperProps {
+  onMapReady: (map: L.Map) => void;
 }
 
-const MapView = ({ region, sites }: MapViewProps) => {
+const MapContainerWrapper = memo(({ onMapReady }: MapContainerWrapperProps) => {
   const mapRef = useRef<HTMLDivElement>(null);
-  const [map, setMap] = useState<L.Map | null>(null);
-  const markersRef = useRef<L.Marker[]>([]);
 
-  // Initialize map
   useEffect(() => {
-    if (mapRef.current && !map) {
-      const mapInstance = L.map(mapRef.current, {
+    let mapInstance: L.Map | null = null;
+    if (mapRef.current) {
+      mapInstance = L.map(mapRef.current, {
         center: [20.5937, 78.9629],
         zoom: 5,
         scrollWheelZoom: true,
@@ -51,16 +48,32 @@ const MapView = ({ region, sites }: MapViewProps) => {
       L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
       }).addTo(mapInstance);
-      
-      setMap(mapInstance);
 
-      // This is the cleanup function that will run when the component unmounts
-      return () => {
-        mapInstance.remove();
-        setMap(null);
-      };
+      onMapReady(mapInstance);
     }
-  }, [map]); // The dependency on `map` ensures this only runs when the map state changes
+    
+    // Cleanup function to remove the map instance
+    return () => {
+      if (mapInstance) {
+        mapInstance.remove();
+      }
+    };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  return <div ref={mapRef} className="h-full w-full z-0" />;
+});
+MapContainerWrapper.displayName = 'MapContainerWrapper';
+
+
+interface MapViewProps {
+  region: Region;
+  sites: SiteKpi[];
+}
+
+const MapView = ({ region, sites }: MapViewProps) => {
+  const [map, setMap] = useState<L.Map | null>(null);
+  const markersRef = useRef<L.Marker[]>([]);
 
   // Update view when region changes
   useEffect(() => {
@@ -95,7 +108,7 @@ const MapView = ({ region, sites }: MapViewProps) => {
     }
   }, [sites, map]);
 
-  return <div ref={mapRef} className="h-full w-full z-0" />;
+  return <MapContainerWrapper onMapReady={setMap} />;
 };
 
 export default memo(MapView);
