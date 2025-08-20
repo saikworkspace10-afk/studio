@@ -1,5 +1,5 @@
 'use client';
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { SidebarProvider, Sidebar, SidebarInset } from '@/components/ui/sidebar';
 import AppSidebar from '@/components/layout/sidebar';
 import AppHeader from '@/components/layout/header';
@@ -7,22 +7,30 @@ import KpiGrid from '@/components/dashboard/kpi-grid';
 import ThroughputChart from '@/components/dashboard/throughput-chart';
 import MapView from '@/components/dashboard/map-view';
 import AnomalyTable from '@/components/dashboard/anomaly-table';
-import { kpiData, anomalyData as allAnomalyData } from '@/lib/mock-data';
-import type { Region } from '@/types';
+import { generateKpiData, generateAnomalyData } from '@/lib/mock-data';
+import type { Region, SiteKpi, Anomaly } from '@/types';
 
 export default function Dashboard() {
   const [region, setRegion] = useState<Region>('All');
-  const [selectedAnomaly, setSelectedAnomaly] = useState<any>(null);
+  const [kpiData, setKpiData] = useState<SiteKpi[]>([]);
+  const [allAnomalyData, setAllAnomalyData] = useState<Anomaly[]>([]);
+
+  useEffect(() => {
+    const generatedKpiData = generateKpiData();
+    const generatedAnomalyData = generateAnomalyData(generatedKpiData);
+    setKpiData(generatedKpiData);
+    setAllAnomalyData(generatedAnomalyData);
+  }, []);
 
   const filteredKpiData = useMemo(() => {
     if (region === 'All') return kpiData;
     return kpiData.filter((d) => d.region === region);
-  }, [region]);
+  }, [region, kpiData]);
   
   const filteredAnomalyData = useMemo(() => {
     if (region === 'All') return allAnomalyData;
     return allAnomalyData.filter((d) => d.region === region);
-  }, [region]);
+  }, [region, allAnomalyData]);
 
   return (
     <SidebarProvider>
