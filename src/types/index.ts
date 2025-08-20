@@ -1,0 +1,33 @@
+export type Region =
+  | 'All'
+  | 'Hyderabad_CBD'
+  | 'Bangalore_Koramangala'
+  | 'Mumbai_BKC'
+  | 'Delhi_CP';
+
+export interface SiteKpi {
+  site_id: string;
+  lat: number;
+  lon: number;
+  region: Exclude<Region, 'All'>;
+  throughput_mbps: number;
+  latency_ms: number;
+  prb_util_percent: number;
+  drop_rate_percent: number;
+  is_anomalous: boolean;
+  timestamp: string;
+}
+
+export interface Anomaly {
+  id: string;
+  site_id: string;
+  region: Exclude<Region, 'All'>;
+  start_ts: string;
+  severity: 'Critical' | 'Major' | 'Minor';
+  summary: string;
+  kpis: {
+    metric: string;
+    value: number;
+    unit: string;
+  }[];
+}
