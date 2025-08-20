@@ -14,7 +14,6 @@ import { Separator } from '@/components/ui/separator';
 import {
   LayoutDashboard,
   AlertTriangle,
-  LineChart,
   Settings,
   Bot,
   Map,
@@ -75,14 +74,6 @@ export default function AppSidebar() {
                 </span>
               </SidebarMenuButton>
             </Link>
-          </SidebarMenuItem>
-          <SidebarMenuItem>
-              <SidebarMenuButton disabled isActive={false} tooltip="Planning">
-                <span>
-                  <LineChart />
-                  <span>Planning</span>
-                </span>
-              </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarContent>
