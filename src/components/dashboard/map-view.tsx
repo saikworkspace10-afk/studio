@@ -1,9 +1,8 @@
 'use client';
 import 'leaflet/dist/leaflet.css';
-import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
-import type { Region, SiteKpi } from '@/types';
 import L from 'leaflet';
 import { useEffect, useRef, useState, memo } from 'react';
+import type { Region, SiteKpi } from '@/types';
 
 // Default icon fix
 import 'leaflet/dist/images/marker-shadow.png';
@@ -54,8 +53,14 @@ const MapView = ({ region, sites }: MapViewProps) => {
       }).addTo(mapInstance);
       
       setMap(mapInstance);
+
+      // This is the cleanup function that will run when the component unmounts
+      return () => {
+        mapInstance.remove();
+        setMap(null);
+      };
     }
-  }, [map]);
+  }, [map]); // The dependency on `map` ensures this only runs when the map state changes
 
   // Update view when region changes
   useEffect(() => {
@@ -93,4 +98,4 @@ const MapView = ({ region, sites }: MapViewProps) => {
   return <div ref={mapRef} className="h-full w-full z-0" />;
 };
 
-export default MapView;
+export default memo(MapView);
