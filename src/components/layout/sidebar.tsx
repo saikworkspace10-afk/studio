@@ -18,6 +18,7 @@ import {
   Map,
 } from 'lucide-react';
 import { usePathname } from 'next/navigation';
+import Link from 'next/link';
 
 export default function AppSidebar() {
   const pathname = usePathname();
@@ -36,36 +37,52 @@ export default function AppSidebar() {
       <SidebarContent className="p-2">
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton
-              href="/"
-              isActive={pathname === '/'}
-              tooltip="Dashboard"
-            >
-              <LayoutDashboard />
-              <span>Dashboard</span>
-            </SidebarMenuButton>
+            <Link href="/" passHref>
+              <SidebarMenuButton
+                asChild
+                isActive={pathname === '/'}
+                tooltip="Dashboard"
+              >
+                <span>
+                  <LayoutDashboard />
+                  <span>Dashboard</span>
+                </span>
+              </SidebarMenuButton>
+            </Link>
           </SidebarMenuItem>
            <SidebarMenuItem>
-            <SidebarMenuButton 
-              href="/map"
-              isActive={pathname === '/map'}
-              tooltip="Map View"
-            >
-              <Map />
-              <span>Map View</span>
-            </SidebarMenuButton>
+            <Link href="/map" passHref>
+              <SidebarMenuButton 
+                asChild
+                isActive={pathname === '/map'}
+                tooltip="Map View"
+              >
+                <span>
+                  <Map />
+                  <span>Map View</span>
+                </span>
+              </SidebarMenuButton>
+            </Link>
           </SidebarMenuItem>
           <SidebarMenuItem>
-            <SidebarMenuButton href="#" isActive={false} tooltip="Anomalies">
-              <AlertTriangle />
-              <span>Anomalies</span>
-            </SidebarMenuButton>
+             <Link href="#" passHref>
+              <SidebarMenuButton asChild href="#" isActive={false} tooltip="Anomalies">
+                <span>
+                  <AlertTriangle />
+                  <span>Anomalies</span>
+                </span>
+              </SidebarMenuButton>
+            </Link>
           </SidebarMenuItem>
           <SidebarMenuItem>
-            <SidebarMenuButton href="#" isActive={false} tooltip="Planning">
-              <LineChart />
-              <span>Planning</span>
-            </SidebarMenuButton>
+            <Link href="#" passHref>
+              <SidebarMenuButton asChild href="#" isActive={false} tooltip="Planning">
+                <span>
+                  <LineChart />
+                  <span>Planning</span>
+                </span>
+              </SidebarMenuButton>
+            </Link>
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarContent>
@@ -73,10 +90,14 @@ export default function AppSidebar() {
         <Separator className="my-2" />
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton href="#" isActive={false} tooltip="Settings">
-              <Settings />
-              <span>Settings</span>
-            </SidebarMenuButton>
+            <Link href="#" passHref>
+              <SidebarMenuButton asChild href="#" isActive={false} tooltip="Settings">
+                <span>
+                  <Settings />
+                  <span>Settings</span>
+                </span>
+              </SidebarMenuButton>
+            </Link>
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarFooter>

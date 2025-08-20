@@ -42,7 +42,7 @@ export default function Dashboard() {
           <main className="flex-1 space-y-4 p-4 md:p-8 pt-6">
             <KpiGrid data={filteredKpiData} />
             <div className="grid gap-4 md:grid-cols-1 lg:grid-cols-1">
-              <div className="col-span-1 h-[350px] rounded-xl border bg-card text-card-foreground shadow">
+              <div className="col-span-1 rounded-xl border bg-card text-card-foreground shadow">
                 <ThroughputChart data={filteredKpiData} />
               </div>
             </div>
