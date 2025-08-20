@@ -1,40 +1,56 @@
 'use client';
-
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { MapPin } from 'lucide-react';
+import 'leaflet/dist/leaflet.css';
+import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
 import type { Region, SiteKpi } from '@/types';
+import L from 'leaflet';
+
+// This is to fix the issue with the default icon path in react-leaflet
+const icon = L.icon({ iconUrl: "/marker-icon.png", iconSize: [25, 41], iconAnchor: [12, 41] });
 
 interface MapViewProps {
   region: Region;
   sites: SiteKpi[];
 }
 
-// Placeholder centers for demonstration
 const regionCenters: Record<Exclude<Region, 'All'>, { lat: number, lon: number, zoom: number }> = {
-  Hyderabad_CBD: { lat: 17.385, lon: 78.4867, zoom: 13 },
+  Hyderabad_CBD: { lat: 17.385, lon: 78.4867, zoom: 12 },
   Bangalore_Koramangala: { lat: 12.9352, lon: 77.6245, zoom: 13 },
   Mumbai_BKC: { lat: 19.067, lon: 72.87, zoom: 13 },
   Delhi_CP: { lat: 28.6304, lon: 77.2177, zoom: 13 },
 };
 
+function ChangeView({ center, zoom }: { center: [number, number], zoom: number }) {
+  const map = useMap();
+  map.setView(center, zoom);
+  return null;
+}
+
 export default function MapView({ region, sites }: MapViewProps) {
-  const anomalousSites = sites.filter(s => s.is_anomalous).length;
+  const anomalousSites = sites.filter(s => s.is_anomalous);
+  const center: [number, number] = region === 'All'
+    ? [20.5937, 78.9629] // Default to India center
+    : [regionCenters[region].lat, regionCenters[region].lon];
+  const zoom = region === 'All' ? 5 : regionCenters[region].zoom;
 
   return (
     <div className="h-full w-full flex flex-col">
       <h3 className="p-4 pb-0 text-lg font-semibold">Geospatial View</h3>
       <div className="flex-grow p-4 pt-2">
-        <div className="relative h-full w-full rounded-md bg-muted flex flex-col items-center justify-center">
-            <MapPin className="w-16 h-16 text-muted-foreground/50" />
-            <p className="mt-4 text-center text-muted-foreground">
-              Map view unavailable. <br/> Required library 'react-leaflet' not installed.
-            </p>
-            <div className="absolute bottom-4 left-4 right-4 bg-background/80 backdrop-blur-sm p-3 rounded-lg shadow-lg border">
-                <h4 className="font-semibold text-sm">Current View: {region.replace(/_/g, ' ')}</h4>
-                <p className="text-xs text-muted-foreground">{sites.length} sites displayed</p>
-                <p className="text-xs text-destructive">{anomalousSites} anomalous sites</p>
-            </div>
-        </div>
+        <MapContainer center={center} zoom={zoom} scrollWheelZoom={false} className="h-full w-full rounded-md z-0">
+          <ChangeView center={center} zoom={zoom} />
+          <TileLayer
+            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+          />
+          {sites.map(site => (
+            <Marker key={site.site_id} position={[site.lat, site.lon]} icon={icon}>
+              <Popup>
+                <b>{site.site_id}</b><br/>
+                {site.is_anomalous ? 'Anomalous' : 'Normal'}
+              </Popup>
+            </Marker>
+          ))}
+        </MapContainer>
       </div>
     </div>
   );

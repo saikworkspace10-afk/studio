@@ -18,6 +18,13 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  webpack: (config, { isServer }) => {
+    if (!isServer) {
+      // Fix for react-leaflet issue with Next.js 13+
+      config.externals.push('leaflet');
+    }
+    return config;
+  },
 };
 
 export default nextConfig;
