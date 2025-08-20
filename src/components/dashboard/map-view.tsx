@@ -5,7 +5,6 @@ import type { Region, SiteKpi } from '@/types';
 import L from 'leaflet';
 import { useMemo, memo, useState, useEffect } from 'react';
 
-// This is to fix the issue with the default icon path in react-leaflet
 const icon = L.icon({ iconUrl: "/marker-icon.png", iconSize: [25, 41], iconAnchor: [12, 41] });
 
 interface MapViewProps {
@@ -28,29 +27,45 @@ function ChangeView({ center, zoom }: { center: [number, number], zoom: number }
   return null;
 }
 
+const Markers = memo(function Markers({ sites }: { sites: SiteKpi[] }) {
+  return (
+    <>
+      {sites.map(site => (
+        <Marker key={site.site_id} position={[site.lat, site.lon]} icon={icon}>
+          <Popup>
+            <b>{site.site_id}</b><br/>
+            {site.is_anomalous ? 'Anomalous' : 'Normal'}
+          </Popup>
+        </Marker>
+      ))}
+    </>
+  );
+});
+
+const MapRenderer = memo(function MapRenderer({ children }: { children: React.ReactNode }) {
+  return (
+    <MapContainer scrollWheelZoom={false} className="h-full w-full rounded-md z-0" center={[20.5937, 78.9629]} zoom={5}>
+      <TileLayer
+        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+      />
+      {children}
+    </MapContainer>
+  );
+});
+
 const MapView = memo(function MapView({ region, sites }: MapViewProps) {
   const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
     setIsClient(true);
   }, []);
-
+  
   const center: [number, number] = region === 'All'
-    ? [20.5937, 78.9629] // Default to India center
+    ? [20.5937, 78.9629]
     : [regionCenters[region].lat, regionCenters[region].lon];
   const zoom = region === 'All' ? 5 : regionCenters[region].zoom;
-
-  const markers = useMemo(() => {
-    return sites.map(site => (
-      <Marker key={site.site_id} position={[site.lat, site.lon]} icon={icon}>
-        <Popup>
-          <b>{site.site_id}</b><br/>
-          {site.is_anomalous ? 'Anomalous' : 'Normal'}
-        </Popup>
-      </Marker>
-    ));
-  }, [sites]);
-
+  
   if (!isClient) {
     return <div className="h-full w-full bg-muted rounded-md animate-pulse"></div>;
   }
@@ -59,14 +74,10 @@ const MapView = memo(function MapView({ region, sites }: MapViewProps) {
     <div className="h-full w-full flex flex-col">
       <h3 className="p-4 pb-0 text-lg font-semibold">Geospatial View</h3>
       <div className="flex-grow p-4 pt-2">
-        <MapContainer center={center} zoom={zoom} scrollWheelZoom={false} className="h-full w-full rounded-md z-0">
+        <MapRenderer>
           <ChangeView center={center} zoom={zoom} />
-          <TileLayer
-            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-            url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-          />
-          {markers}
-        </MapContainer>
+          <Markers sites={sites} />
+        </MapRenderer>
       </div>
     </div>
   );
