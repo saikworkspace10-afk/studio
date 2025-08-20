@@ -34,7 +34,8 @@ const Markers = memo(function Markers({ sites }: { sites: SiteKpi[] }) {
         <Marker key={site.site_id} position={[site.lat, site.lon]} icon={icon}>
           <Popup>
             <b>{site.site_id}</b><br/>
-            {site.is_anomalous ? 'Anomalous' : 'Normal'}
+            PRB Utilization: {site.prb_util_percent.toFixed(1)}%<br/>
+            {site.is_anomalous ? 'Status: Anomalous' : 'Status: Normal'}
           </Popup>
         </Marker>
       ))}
@@ -42,6 +43,7 @@ const Markers = memo(function Markers({ sites }: { sites: SiteKpi[] }) {
   );
 });
 
+// This component is memoized and will only render once, preventing the map re-initialization error.
 const MapRenderer = memo(function MapRenderer({ children }: { children: React.ReactNode }) {
   return (
     <MapContainer scrollWheelZoom={false} className="h-full w-full rounded-md z-0" center={[20.5937, 78.9629]} zoom={5}>
@@ -57,17 +59,27 @@ const MapRenderer = memo(function MapRenderer({ children }: { children: React.Re
 const MapView = memo(function MapView({ region, sites }: MapViewProps) {
   const [isClient, setIsClient] = useState(false);
 
+  // This ensures the map is only rendered on the client side.
   useEffect(() => {
     setIsClient(true);
   }, []);
   
-  const center: [number, number] = region === 'All'
+  const center: [number, number] = useMemo(() => region === 'All'
     ? [20.5937, 78.9629]
-    : [regionCenters[region].lat, regionCenters[region].lon];
-  const zoom = region === 'All' ? 5 : regionCenters[region].zoom;
+    : [regionCenters[region].lat, regionCenters[region].lon], [region]);
   
+  const zoom = useMemo(() => region === 'All' ? 5 : regionCenters[region].zoom, [region]);
+  
+  // Render a skeleton loader until the client-side has mounted.
   if (!isClient) {
-    return <div className="h-full w-full bg-muted rounded-md animate-pulse"></div>;
+    return (
+      <div className="h-full w-full flex flex-col">
+        <h3 className="p-4 pb-0 text-lg font-semibold">Geospatial View</h3>
+        <div className="flex-grow p-4 pt-2">
+          <div className="h-full w-full bg-muted rounded-md animate-pulse"></div>
+        </div>
+      </div>
+    );
   }
 
   return (
