@@ -3,7 +3,7 @@ import 'leaflet/dist/leaflet.css';
 import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
 import type { Region, SiteKpi } from '@/types';
 import L from 'leaflet';
-import { useMemo, memo } from 'react';
+import { useMemo, memo, useState, useEffect } from 'react';
 
 // This is to fix the issue with the default icon path in react-leaflet
 const icon = L.icon({ iconUrl: "/marker-icon.png", iconSize: [25, 41], iconAnchor: [12, 41] });
@@ -22,11 +22,19 @@ const regionCenters: Record<Exclude<Region, 'All'>, { lat: number, lon: number, 
 
 function ChangeView({ center, zoom }: { center: [number, number], zoom: number }) {
   const map = useMap();
-  map.setView(center, zoom);
+  useEffect(() => {
+    map.setView(center, zoom);
+  }, [center, zoom, map]);
   return null;
 }
 
 const MapView = memo(function MapView({ region, sites }: MapViewProps) {
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
   const center: [number, number] = region === 'All'
     ? [20.5937, 78.9629] // Default to India center
     : [regionCenters[region].lat, regionCenters[region].lon];
@@ -42,6 +50,10 @@ const MapView = memo(function MapView({ region, sites }: MapViewProps) {
       </Marker>
     ));
   }, [sites]);
+
+  if (!isClient) {
+    return <div className="h-full w-full bg-muted rounded-md animate-pulse"></div>;
+  }
 
   return (
     <div className="h-full w-full flex flex-col">
