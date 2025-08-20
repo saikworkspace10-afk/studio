@@ -16,7 +16,6 @@ import {
   AlertTriangle,
   Settings,
   Bot,
-  Map,
 } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
@@ -44,34 +43,20 @@ export default function AppSidebar() {
                 isActive={pathname === '/'}
                 tooltip="Dashboard"
               >
-                <span>
+                <a>
                   <LayoutDashboard />
                   <span>Dashboard</span>
-                </span>
-              </SidebarMenuButton>
-            </Link>
-          </SidebarMenuItem>
-           <SidebarMenuItem>
-            <Link href="/map" passHref>
-              <SidebarMenuButton 
-                asChild
-                isActive={pathname === '/map'}
-                tooltip="Map View"
-              >
-                <span>
-                  <Map />
-                  <span>Map View</span>
-                </span>
+                </a>
               </SidebarMenuButton>
             </Link>
           </SidebarMenuItem>
           <SidebarMenuItem>
              <Link href="/anomalies" passHref>
               <SidebarMenuButton asChild isActive={pathname === '/anomalies'} tooltip="Anomalies">
-                <span>
+                <a>
                   <AlertTriangle />
                   <span>Anomalies</span>
-                </span>
+                </a>
               </SidebarMenuButton>
             </Link>
           </SidebarMenuItem>
@@ -82,10 +67,10 @@ export default function AppSidebar() {
         <SidebarMenu>
           <SidebarMenuItem>
               <SidebarMenuButton disabled isActive={false} tooltip="Settings">
-                <span>
+                <a>
                   <Settings />
                   <span>Settings</span>
-                </span>
+                </a>
               </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>

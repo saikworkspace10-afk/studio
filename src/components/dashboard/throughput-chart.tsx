@@ -17,6 +17,7 @@ interface ThroughputChartProps {
 
 export default function ThroughputChart({ data }: ThroughputChartProps) {
   const chartData = data
+    .filter(d => d.is_anomalous || d.prb_util_percent > 75)
     .sort((a, b) => b.prb_util_percent - a.prb_util_percent)
     .slice(0, 10)
     .map((d) => ({

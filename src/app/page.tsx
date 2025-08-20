@@ -1,35 +1,33 @@
 'use client';
 import { useState, useMemo, useEffect } from 'react';
+import dynamic from 'next/dynamic';
 import AppHeader from '@/components/layout/header';
 import KpiGrid from '@/components/dashboard/kpi-grid';
 import ThroughputChart from '@/components/dashboard/throughput-chart';
-import AnomalyTable from '@/components/dashboard/anomaly-table';
-import { generateKpiData, generateAnomalyData } from '@/lib/mock-data';
-import type { Region, SiteKpi, Anomaly } from '@/types';
+import { generateKpiData } from '@/lib/mock-data';
+import type { Region, SiteKpi } from '@/types';
 import { SidebarInset } from '@/components/ui/sidebar';
 import { Card } from '@/components/ui/card';
+import { Skeleton } from '@/components/ui/skeleton';
+
+const MapView = dynamic(() => import('@/components/dashboard/map-view'), {
+  ssr: false,
+  loading: () => <Skeleton className="h-full w-full" />,
+});
 
 export default function Dashboard() {
   const [region, setRegion] = useState<Region>('All');
   const [kpiData, setKpiData] = useState<SiteKpi[]>([]);
-  const [allAnomalyData, setAllAnomalyData] = useState<Anomaly[]>([]);
 
   useEffect(() => {
     const generatedKpiData = generateKpiData();
-    const generatedAnomalyData = generateAnomalyData(generatedKpiData);
     setKpiData(generatedKpiData);
-    setAllAnomalyData(generatedAnomalyData);
   }, []);
 
   const filteredKpiData = useMemo(() => {
     if (region === 'All') return kpiData;
     return kpiData.filter((d) => d.region === region);
   }, [region, kpiData]);
-  
-  const filteredAnomalyData = useMemo(() => {
-    if (region === 'All') return allAnomalyData;
-    return allAnomalyData.filter((d) => d.region === region);
-  }, [region, allAnomalyData]);
 
   return (
     <SidebarInset>
@@ -37,10 +35,14 @@ export default function Dashboard() {
         <AppHeader region={region} setRegion={setRegion} />
         <main className="flex-1 space-y-4 overflow-y-auto p-4 md:p-8 pt-6">
           <KpiGrid data={filteredKpiData} />
-          <Card className="p-4">
-            <ThroughputChart data={filteredKpiData} />
-          </Card>
-          <AnomalyTable data={filteredAnomalyData} />
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+             <Card className="p-4">
+              <ThroughputChart data={kpiData} />
+            </Card>
+            <Card className="p-4 h-[420px]">
+              <MapView region={region} sites={filteredKpiData} />
+            </Card>
+          </div>
         </main>
       </div>
     </SidebarInset>
