@@ -9,7 +9,8 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { ThemeToggle } from '@/components/theme-toggle';
-import { SidebarTrigger } from '../ui/sidebar';
+import { Bot } from 'lucide-react';
+
 
 interface AppHeaderProps {
   region: Region;
@@ -18,12 +19,13 @@ interface AppHeaderProps {
 
 export default function AppHeader({ region, setRegion }: AppHeaderProps) {
   return (
-    <header className="sticky top-0 z-10 flex h-16 items-center gap-4 border-b bg-background px-4 md:px-6">
-      <div className="md:hidden">
-        <SidebarTrigger />
-      </div>
-      <div className="flex w-full items-center gap-4">
-        <h1 className="text-xl font-semibold md:text-2xl">Dashboard</h1>
+    <header className="sticky top-0 z-30 flex h-16 items-center gap-4 border-b bg-background px-4 sm:px-6">
+       <div className="flex items-center gap-2">
+          <Bot className="h-8 w-8 text-primary sm:hidden" />
+          <div className="flex flex-col">
+            <h1 className="text-lg font-semibold md:text-2xl">TelcoInsights</h1>
+          </div>
+        </div>
         <div className="ml-auto flex items-center gap-4">
           <Select value={region} onValueChange={(value) => setRegion(value as Region)}>
             <SelectTrigger className="w-[220px]">
@@ -39,7 +41,6 @@ export default function AppHeader({ region, setRegion }: AppHeaderProps) {
           </Select>
           <ThemeToggle />
         </div>
-      </div>
     </header>
   );
 }

@@ -28,10 +28,36 @@ function ChangeView({ center, zoom }: { center: [number, number], zoom: number }
 }
 
 const Markers = memo(function Markers({ sites }: { sites: SiteKpi[] }) {
+  const getMarkerColor = (prb: number) => {
+    if (prb > 85) return 'red';
+    if (prb > 60) return 'orange';
+    return 'green';
+  };
+  
+  const createIcon = (color: string) => L.icon({
+    iconUrl: `https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-${color}.png`,
+    shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',
+    iconSize: [25, 41],
+    iconAnchor: [12, 41],
+    popupAnchor: [1, -34],
+    shadowSize: [41, 41]
+  });
+
+  const redIcon = createIcon('red');
+  const orangeIcon = createIcon('orange');
+  const greenIcon = createIcon('green');
+
   return (
     <>
       {sites.map(site => (
-        <Marker key={site.site_id} position={[site.lat, site.lon]} icon={icon}>
+        <Marker 
+          key={site.site_id} 
+          position={[site.lat, site.lon]} 
+          icon={
+            site.prb_util_percent > 85 ? redIcon :
+            site.prb_util_percent > 60 ? orangeIcon : greenIcon
+          }
+        >
           <Popup>
             <b>{site.site_id}</b><br/>
             PRB Utilization: {site.prb_util_percent.toFixed(1)}%<br/>
@@ -43,8 +69,6 @@ const Markers = memo(function Markers({ sites }: { sites: SiteKpi[] }) {
   );
 });
 
-// This component renders the map shell. It is memoized and will never re-render
-// because it has no props and its children are passed directly through.
 const MapRenderer = memo(function MapRenderer({ children }: { children: React.ReactNode }) {
   return (
     <MapContainer scrollWheelZoom={true} className="h-full w-full z-0" center={[20.5937, 78.9629]} zoom={5}>
@@ -60,7 +84,6 @@ const MapRenderer = memo(function MapRenderer({ children }: { children: React.Re
 const MapView = memo(function MapView({ region, sites }: MapViewProps) {
   const [isClient, setIsClient] = useState(false);
 
-  // This ensures the component only renders on the client side.
   useEffect(() => {
     setIsClient(true);
   }, []);
@@ -72,16 +95,12 @@ const MapView = memo(function MapView({ region, sites }: MapViewProps) {
   const zoom = useMemo(() => region === 'All' ? 5 : regionCenters[region].zoom, [region]);
   
   if (!isClient) {
-    // Show a placeholder or skeleton while server-rendering or before the client has mounted.
-    return (
-        <div className="h-full w-full bg-muted animate-pulse"></div>
-    );
+    return <div className="h-full w-full bg-muted animate-pulse rounded-lg"></div>;
   }
 
   return (
-    <div className="h-full w-full">
+    <div className="h-full w-full rounded-lg overflow-hidden">
         <MapRenderer>
-          {/* These components are dynamic and will update the map without re-initializing it */}
           <ChangeView center={center} zoom={zoom} />
           <Markers sites={sites} />
         </MapRenderer>

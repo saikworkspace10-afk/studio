@@ -18,18 +18,19 @@ interface ThroughputChartProps {
 export default function ThroughputChart({ data }: ThroughputChartProps) {
   const chartData = data
     .sort((a, b) => b.prb_util_percent - a.prb_util_percent)
-    .slice(0, 5)
+    .slice(0, 10)
     .map((d) => ({
       name: d.site_id,
       prb: parseFloat(d.prb_util_percent.toFixed(1)),
-    }));
+    }))
+    .reverse();
 
   return (
     <div className="h-full w-full flex flex-col">
       <h3 className="p-4 pb-2 text-lg font-semibold">
         Top Sites by PRB Utilization
       </h3>
-      <div className="flex-grow p-4 pr-6 pt-0">
+      <div className="flex-grow p-4 pr-6 pt-0 min-h-[300px]">
         <ChartContainer
           config={{
             prb: {
@@ -39,17 +40,17 @@ export default function ThroughputChart({ data }: ThroughputChartProps) {
           }}
           className="h-full w-full"
         >
-          <ResponsiveContainer width="100%" height={250}>
+          <ResponsiveContainer width="100%" height="100%">
             <BarChart
               data={chartData}
               layout="vertical"
-              margin={{ top: 5, right: 10, left: 10, bottom: 5 }}
+              margin={{ top: 5, right: 30, left: 10, bottom: 5 }}
             >
               <Tooltip
                 cursor={{ fill: 'hsl(var(--muted))' }}
                 content={<ChartTooltipContent />}
               />
-              <XAxis type="number" hide />
+              <XAxis type="number" hide domain={[0, 100]} />
               <YAxis
                 type="category"
                 dataKey="name"
@@ -57,9 +58,9 @@ export default function ThroughputChart({ data }: ThroughputChartProps) {
                 fontSize={12}
                 tickLine={false}
                 axisLine={false}
-                width={100}
+                width={80}
               />
-              <Bar dataKey="prb" radius={[0, 4, 4, 0]}>
+              <Bar dataKey="prb" radius={[0, 4, 4, 0]} barSize={20}>
                  <LabelList
                     dataKey="prb"
                     position="right"
