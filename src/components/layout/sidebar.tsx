@@ -1,4 +1,3 @@
-
 'use client';
 
 import {
@@ -37,26 +36,22 @@ export default function AppSidebar() {
       <SidebarContent className="p-2">
         <SidebarMenu>
           <SidebarMenuItem>
-            <Link href="/" passHref>
+            <Link href="/" passHref legacyBehavior>
               <SidebarMenuButton
-                asChild
+                as="a"
                 isActive={pathname === '/'}
                 tooltip="Dashboard"
               >
-                <a>
-                  <LayoutDashboard />
-                  <span>Dashboard</span>
-                </a>
+                <LayoutDashboard />
+                <span>Dashboard</span>
               </SidebarMenuButton>
             </Link>
           </SidebarMenuItem>
           <SidebarMenuItem>
-             <Link href="/anomalies" passHref>
-              <SidebarMenuButton asChild isActive={pathname === '/anomalies'} tooltip="Anomalies">
-                <a>
-                  <AlertTriangle />
-                  <span>Anomalies</span>
-                </a>
+             <Link href="/anomalies" passHref legacyBehavior>
+              <SidebarMenuButton as="a" isActive={pathname === '/anomalies'} tooltip="Anomalies">
+                <AlertTriangle />
+                <span>Anomalies</span>
               </SidebarMenuButton>
             </Link>
           </SidebarMenuItem>
@@ -67,10 +62,8 @@ export default function AppSidebar() {
         <SidebarMenu>
           <SidebarMenuItem>
               <SidebarMenuButton disabled isActive={false} tooltip="Settings">
-                <a>
-                  <Settings />
-                  <span>Settings</span>
-                </a>
+                <Settings />
+                <span>Settings</span>
               </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
