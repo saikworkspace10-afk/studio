@@ -16,6 +16,7 @@ import { useToast } from '@/hooks/use-toast';
 import { aiPoweredRCA, AIPoweredRCAOutput } from '@/ai/flows/ai-powered-rca';
 import { TicketingDialog } from './ticketing-dialog';
 import type { Anomaly } from '@/types';
+import { Badge } from '@/components/ui/badge';
 
 interface RcaPanelProps {
   anomaly: Anomaly | null;
