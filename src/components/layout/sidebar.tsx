@@ -77,14 +77,12 @@ export default function AppSidebar() {
             </Link>
           </SidebarMenuItem>
           <SidebarMenuItem>
-            <Link href="#" passHref>
-              <SidebarMenuButton asChild isActive={false} tooltip="Planning">
+              <SidebarMenuButton disabled isActive={false} tooltip="Planning">
                 <span>
                   <LineChart />
                   <span>Planning</span>
                 </span>
               </SidebarMenuButton>
-            </Link>
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarContent>
@@ -92,14 +90,12 @@ export default function AppSidebar() {
         <Separator className="my-2" />
         <SidebarMenu>
           <SidebarMenuItem>
-            <Link href="#" passHref>
-              <SidebarMenuButton asChild isActive={false} tooltip="Settings">
+              <SidebarMenuButton disabled isActive={false} tooltip="Settings">
                 <span>
                   <Settings />
                   <span>Settings</span>
                 </span>
               </SidebarMenuButton>
-            </Link>
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarFooter>
