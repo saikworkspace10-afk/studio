@@ -3,6 +3,7 @@ import 'leaflet/dist/leaflet.css';
 import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
 import type { Region, SiteKpi } from '@/types';
 import L from 'leaflet';
+import { useMemo, memo } from 'react';
 
 // This is to fix the issue with the default icon path in react-leaflet
 const icon = L.icon({ iconUrl: "/marker-icon.png", iconSize: [25, 41], iconAnchor: [12, 41] });
@@ -25,12 +26,22 @@ function ChangeView({ center, zoom }: { center: [number, number], zoom: number }
   return null;
 }
 
-export default function MapView({ region, sites }: MapViewProps) {
-  const anomalousSites = sites.filter(s => s.is_anomalous);
+const MapView = memo(function MapView({ region, sites }: MapViewProps) {
   const center: [number, number] = region === 'All'
     ? [20.5937, 78.9629] // Default to India center
     : [regionCenters[region].lat, regionCenters[region].lon];
   const zoom = region === 'All' ? 5 : regionCenters[region].zoom;
+
+  const markers = useMemo(() => {
+    return sites.map(site => (
+      <Marker key={site.site_id} position={[site.lat, site.lon]} icon={icon}>
+        <Popup>
+          <b>{site.site_id}</b><br/>
+          {site.is_anomalous ? 'Anomalous' : 'Normal'}
+        </Popup>
+      </Marker>
+    ));
+  }, [sites]);
 
   return (
     <div className="h-full w-full flex flex-col">
@@ -42,16 +53,11 @@ export default function MapView({ region, sites }: MapViewProps) {
             attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
             url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
           />
-          {sites.map(site => (
-            <Marker key={site.site_id} position={[site.lat, site.lon]} icon={icon}>
-              <Popup>
-                <b>{site.site_id}</b><br/>
-                {site.is_anomalous ? 'Anomalous' : 'Normal'}
-              </Popup>
-            </Marker>
-          ))}
+          {markers}
         </MapContainer>
       </div>
     </div>
   );
-}
+});
+
+export default MapView;
