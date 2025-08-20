@@ -66,8 +66,8 @@ export default function AppSidebar() {
             </Link>
           </SidebarMenuItem>
           <SidebarMenuItem>
-             <Link href="#" passHref>
-              <SidebarMenuButton asChild href="#" isActive={false} tooltip="Anomalies">
+             <Link href="/anomalies" passHref>
+              <SidebarMenuButton asChild isActive={pathname === '/anomalies'} tooltip="Anomalies">
                 <span>
                   <AlertTriangle />
                   <span>Anomalies</span>
