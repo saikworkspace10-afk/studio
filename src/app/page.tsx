@@ -35,7 +35,7 @@ export default function Dashboard() {
         <AppHeader region={region} setRegion={setRegion} />
         <main className="flex-1 space-y-4 overflow-y-auto p-4 md:p-8 pt-6">
           <KpiGrid data={filteredKpiData} />
-          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4">
              <Card className="p-4">
               <ThroughputChart data={kpiData} />
             </Card>
