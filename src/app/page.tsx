@@ -1,14 +1,20 @@
 'use client';
 import { useState, useMemo, useEffect } from 'react';
+import dynamic from 'next/dynamic';
 import { SidebarProvider, Sidebar, SidebarInset } from '@/components/ui/sidebar';
 import AppSidebar from '@/components/layout/sidebar';
 import AppHeader from '@/components/layout/header';
 import KpiGrid from '@/components/dashboard/kpi-grid';
 import ThroughputChart from '@/components/dashboard/throughput-chart';
-import MapView from '@/components/dashboard/map-view';
 import AnomalyTable from '@/components/dashboard/anomaly-table';
 import { generateKpiData, generateAnomalyData } from '@/lib/mock-data';
 import type { Region, SiteKpi, Anomaly } from '@/types';
+import { Skeleton } from '@/components/ui/skeleton';
+
+const MapView = dynamic(() => import('@/components/dashboard/map-view'), { 
+  ssr: false,
+  loading: () => <Skeleton className="h-full w-full" />,
+});
 
 export default function Dashboard() {
   const [region, setRegion] = useState<Region>('All');
