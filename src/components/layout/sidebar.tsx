@@ -15,6 +15,7 @@ import {
   LineChart,
   Settings,
   Bot,
+  Map,
 } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 
@@ -42,6 +43,16 @@ export default function AppSidebar() {
             >
               <LayoutDashboard />
               <span>Dashboard</span>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+           <SidebarMenuItem>
+            <SidebarMenuButton 
+              href="/map"
+              isActive={pathname === '/map'}
+              tooltip="Map View"
+            >
+              <Map />
+              <span>Map View</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>

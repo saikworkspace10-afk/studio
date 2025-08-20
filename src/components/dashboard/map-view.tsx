@@ -43,10 +43,9 @@ const Markers = memo(function Markers({ sites }: { sites: SiteKpi[] }) {
   );
 });
 
-// This component is memoized and will only render once, preventing the map re-initialization error.
 const MapRenderer = memo(function MapRenderer({ children }: { children: React.ReactNode }) {
   return (
-    <MapContainer scrollWheelZoom={false} className="h-full w-full rounded-md z-0" center={[20.5937, 78.9629]} zoom={5}>
+    <MapContainer scrollWheelZoom={true} className="h-full w-full z-0" center={[20.5937, 78.9629]} zoom={5}>
       <TileLayer
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
@@ -59,7 +58,6 @@ const MapRenderer = memo(function MapRenderer({ children }: { children: React.Re
 const MapView = memo(function MapView({ region, sites }: MapViewProps) {
   const [isClient, setIsClient] = useState(false);
 
-  // This ensures the map is only rendered on the client side.
   useEffect(() => {
     setIsClient(true);
   }, []);
@@ -70,27 +68,18 @@ const MapView = memo(function MapView({ region, sites }: MapViewProps) {
   
   const zoom = useMemo(() => region === 'All' ? 5 : regionCenters[region].zoom, [region]);
   
-  // Render a skeleton loader until the client-side has mounted.
   if (!isClient) {
     return (
-      <div className="h-full w-full flex flex-col">
-        <h3 className="p-4 pb-0 text-lg font-semibold">Geospatial View</h3>
-        <div className="flex-grow p-4 pt-2">
-          <div className="h-full w-full bg-muted rounded-md animate-pulse"></div>
-        </div>
-      </div>
+        <div className="h-full w-full bg-muted animate-pulse"></div>
     );
   }
 
   return (
-    <div className="h-full w-full flex flex-col">
-      <h3 className="p-4 pb-0 text-lg font-semibold">Geospatial View</h3>
-      <div className="flex-grow p-4 pt-2">
+    <div className="h-full w-full">
         <MapRenderer>
           <ChangeView center={center} zoom={zoom} />
           <Markers sites={sites} />
         </MapRenderer>
-      </div>
     </div>
   );
 });
