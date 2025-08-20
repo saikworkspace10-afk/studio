@@ -1,3 +1,4 @@
+
 'use client';
 
 import {
@@ -77,7 +78,7 @@ export default function AppSidebar() {
           </SidebarMenuItem>
           <SidebarMenuItem>
             <Link href="#" passHref>
-              <SidebarMenuButton asChild href="#" isActive={false} tooltip="Planning">
+              <SidebarMenuButton asChild isActive={false} tooltip="Planning">
                 <span>
                   <LineChart />
                   <span>Planning</span>
@@ -92,7 +93,7 @@ export default function AppSidebar() {
         <SidebarMenu>
           <SidebarMenuItem>
             <Link href="#" passHref>
-              <SidebarMenuButton asChild href="#" isActive={false} tooltip="Settings">
+              <SidebarMenuButton asChild isActive={false} tooltip="Settings">
                 <span>
                   <Settings />
                   <span>Settings</span>
