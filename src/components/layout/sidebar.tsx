@@ -48,9 +48,9 @@ export default function AppSidebar() {
           </SidebarMenuItem>
           <SidebarMenuItem>
              <Link href="/anomalies">
-              <SidebarMenuButton isActive={pathname === '/anomalies'} tooltip="Anomalies">
+              <SidebarMenuButton isActive={pathname === '/anomalies'} tooltip="AI Insights">
                 <AlertTriangle />
-                <span>Anomalies</span>
+                <span>AI Insights</span>
               </SidebarMenuButton>
             </Link>
           </SidebarMenuItem>
