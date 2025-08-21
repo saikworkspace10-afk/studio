@@ -39,9 +39,6 @@ export default function AnomalyTable({ data }: AnomalyTableProps) {
   return (
     <>
       <div className="rounded-xl border bg-card text-card-foreground shadow">
-        <div className="p-4">
-          <h3 className="text-lg font-semibold">Active Anomalies</h3>
-        </div>
         <Table>
           <TableHeader>
             <TableRow>
