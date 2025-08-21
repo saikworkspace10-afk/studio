@@ -26,7 +26,7 @@ export default function AnomalyTable({ data }: AnomalyTableProps) {
       case 'Critical':
         return 'destructive';
       case 'Major':
-        return 'secondary';
+        return 'warning';
       default:
         return 'outline';
     }
