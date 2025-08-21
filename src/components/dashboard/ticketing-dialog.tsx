@@ -1,5 +1,5 @@
 'use client';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useContext } from 'react';
 import {
   Dialog,
   DialogContent,
@@ -18,6 +18,7 @@ import { generateTicket, GenerateTicketOutput } from '@/ai/flows/ai-assisted-tic
 import type { Anomaly } from '@/types';
 import type { AIPoweredRCAOutput } from '@/ai/flows/ai-powered-rca';
 import { Bot, Ticket } from 'lucide-react';
+import { TicketContext } from '@/context/ticket-context';
 
 interface TicketingDialogProps {
   isOpen: boolean;
@@ -30,6 +31,8 @@ export function TicketingDialog({ isOpen, onOpenChange, anomaly, rcaResult }: Ti
   const { toast } = useToast();
   const [isLoading, setIsLoading] = useState(false);
   const [ticketContent, setTicketContent] = useState<GenerateTicketOutput | null>(null);
+  const { addTicket } = useContext(TicketContext);
+
 
   useEffect(() => {
     if (isOpen) {
@@ -60,9 +63,23 @@ export function TicketingDialog({ isOpen, onOpenChange, anomaly, rcaResult }: Ti
   }, [isOpen, anomaly, rcaResult, toast, onOpenChange]);
 
   const handleCreateTicket = () => {
+    if(!ticketContent) return;
+
+    const newTicket = {
+      id: `TICKET-${Date.now()}`,
+      title: ticketContent.ticketTitle,
+      description: ticketContent.ticketDescription,
+      site_id: anomaly.site_id,
+      severity: anomaly.severity,
+      status: 'In Progress' as const,
+      created_at: new Date().toISOString(),
+    };
+    
+    addTicket(newTicket);
+
     toast({
       title: 'Ticket Created',
-      description: `Ticket for site ${anomaly.site_id} has been successfully created.`,
+      description: `Ticket ${newTicket.id} for site ${anomaly.site_id} has been successfully created.`,
     });
     onOpenChange(false);
   };

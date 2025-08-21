@@ -15,6 +15,7 @@ import {
   AlertTriangle,
   Settings,
   Bot,
+  Ticket,
 } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
@@ -51,6 +52,14 @@ export default function AppSidebar() {
               <SidebarMenuButton isActive={pathname === '/anomalies'} tooltip="AI Insights">
                 <AlertTriangle />
                 <span>AI Insights</span>
+              </SidebarMenuButton>
+            </Link>
+          </SidebarMenuItem>
+          <SidebarMenuItem>
+             <Link href="/tickets">
+              <SidebarMenuButton isActive={pathname === '/tickets'} tooltip="Tickets">
+                <Ticket />
+                <span>Tickets</span>
               </SidebarMenuButton>
             </Link>
           </SidebarMenuItem>

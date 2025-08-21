@@ -31,3 +31,15 @@ export interface Anomaly {
     unit: string;
   }[];
 }
+
+export type TicketStatus = 'In Progress' | 'Completed' | 'Stopped';
+
+export interface Ticket {
+  id: string;
+  title: string;
+  description: string;
+  site_id: string;
+  severity: Anomaly['severity'];
+  status: TicketStatus;
+  created_at: string;
+}
