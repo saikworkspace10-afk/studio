@@ -37,7 +37,7 @@ export default function Dashboard() {
           <KpiGrid data={filteredKpiData} />
           <div className="grid grid-cols-1 gap-4">
              <Card className="p-4">
-              <ThroughputChart data={kpiData} />
+              <ThroughputChart data={filteredKpiData} />
             </Card>
             <Card className="p-4 h-[420px]">
               <MapView region={region} sites={filteredKpiData} />
