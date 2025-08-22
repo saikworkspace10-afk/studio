@@ -1,3 +1,4 @@
+
 import type { SiteKpi, Anomaly, Region, KpiHistory } from '@/types';
 
 const regions: Record<Exclude<Region, 'All'>, { lat: number; lon: number }> = {
