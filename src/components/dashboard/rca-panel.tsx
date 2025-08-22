@@ -71,8 +71,8 @@ export function RcaPanel({ anomaly, isOpen, onOpenChange }: RcaPanelProps) {
             </SheetDescription>
           </SheetHeader>
           <Separator />
-          <div className="flex-grow overflow-y-auto pr-4">
-            <div className="space-y-4">
+          <div className="flex-1 min-h-0 overflow-y-auto pr-6 -mr-6">
+            <div className="space-y-4 pt-4">
               <div>
                 <h4 className="font-semibold mb-2">Anomaly Details</h4>
                 <p className="text-sm text-muted-foreground">{anomaly?.summary}</p>
