@@ -10,13 +10,12 @@ import {
 } from '@/components/ui/sheet';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
-import { Bot, Sparkles, Ticket, Lightbulb, AlertTriangle, Zap, CheckCircle, ChevronDown } from 'lucide-react';
+import { Bot, Sparkles, Ticket, Lightbulb, AlertTriangle, Zap, CheckCircle } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useToast } from '@/hooks/use-toast';
 import { aiPoweredRCA, AIPoweredRCAOutput } from '@/ai/flows/ai-powered-rca';
 import { TicketingDialog } from './ticketing-dialog';
 import type { Anomaly } from '@/types';
-import { Badge } from '@/components/ui/badge';
 import HistoricalKpiChart from './historical-kpi-chart';
 import {
   Accordion,
@@ -77,7 +76,7 @@ export function RcaPanel({ anomaly, isOpen, onOpenChange }: RcaPanelProps) {
             </SheetDescription>
           </SheetHeader>
           <Separator />
-          <div className="flex-1 min-h-0 overflow-y-auto pr-4 -mr-6">
+          <div className="flex-1 min-h-0 overflow-y-auto pr-6 -mr-6">
             <div className="space-y-4 pt-4">
               <div>
                 <h4 className="font-semibold mb-2">Anomaly Details</h4>
@@ -120,7 +119,7 @@ export function RcaPanel({ anomaly, isOpen, onOpenChange }: RcaPanelProps) {
               )}
               
               {rcaResult && (
-                <div className="space-y-6">
+                <div className="space-y-6 pt-4">
                     <Separator />
                     <div>
                         <h4 className="font-semibold mb-2 flex items-center gap-2"><Lightbulb className="w-4 h-4 text-yellow-500"/> Potential Causes</h4>
@@ -151,7 +150,7 @@ export function RcaPanel({ anomaly, isOpen, onOpenChange }: RcaPanelProps) {
               )}
             </div>
           </div>
-          <SheetFooter className="mt-auto pt-4 border-t">
+          <SheetFooter className="mt-auto pt-4 border-t -mb-6 pb-6 -ml-6 -mr-6 px-6">
             {rcaResult ? (
               <Button className="w-full" onClick={() => setIsTicketDialogOpen(true)}>
                 <Ticket className="mr-2 h-4 w-4" /> Create Ticket

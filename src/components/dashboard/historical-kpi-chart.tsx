@@ -19,7 +19,7 @@ export default function HistoricalKpiChart({ history }: HistoricalKpiChartProps)
       <CardHeader className="p-4 pb-0">
         <CardTitle className="text-base font-semibold">24-Hour PRB Utilization Trend</CardTitle>
       </CardHeader>
-      <CardContent className="p-4 pt-2 h-48">
+      <CardContent className="p-4 pt-2 h-60">
         <ChartContainer
           config={{
             prb: {
