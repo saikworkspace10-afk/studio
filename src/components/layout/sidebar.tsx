@@ -16,6 +16,7 @@ import {
   Settings,
   Bot,
   Ticket,
+  BrainCircuit,
 } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
@@ -52,6 +53,14 @@ export default function AppSidebar() {
               <SidebarMenuButton isActive={pathname === '/anomalies'} tooltip="AI Insights">
                 <AlertTriangle />
                 <span>AI Insights</span>
+              </SidebarMenuButton>
+            </Link>
+          </SidebarMenuItem>
+          <SidebarMenuItem>
+             <Link href="/site-predictions">
+              <SidebarMenuButton isActive={pathname === '/site-predictions'} tooltip="Predictions">
+                <BrainCircuit />
+                <span>Predictions</span>
               </SidebarMenuButton>
             </Link>
           </SidebarMenuItem>
