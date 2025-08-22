@@ -17,15 +17,16 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { useToast } from '@/hooks/use-toast';
 import { generateTicket, GenerateTicketOutput } from '@/ai/flows/ai-assisted-ticketing';
 import type { Anomaly } from '@/types';
-import type { AIPoweredRCAOutput } from '@/ai/flows/ai-powered-rca';
-import { Bot, Ticket } from 'lucide-react';
 import { TicketContext } from '@/context/ticket-context';
 
 interface TicketingDialogProps {
   isOpen: boolean;
   onOpenChange: (isOpen: boolean) => void;
   anomaly: Anomaly;
-  rcaResult: AIPoweredRCAOutput;
+  rcaResult: { 
+    causes: string[];
+    actions: { name: string; impact: string; confidence: number }[];
+  };
 }
 
 export function TicketingDialog({ isOpen, onOpenChange, anomaly, rcaResult }: TicketingDialogProps) {
@@ -110,11 +111,11 @@ export function TicketingDialog({ isOpen, onOpenChange, anomaly, rcaResult }: Ti
             <>
               <div className="space-y-2">
                 <Label htmlFor="title">Ticket Title</Label>
-                <Input id="title" value={ticketContent?.ticketTitle || ''} readOnly />
+                <Input id="title" value={ticketContent?.ticketTitle || ''} onChange={(e) => setTicketContent(prev => prev ? {...prev, ticketTitle: e.target.value} : null)} />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="description">Description & Steps</Label>
-                <Textarea id="description" value={ticketContent?.ticketDescription || ''} readOnly rows={10} />
+                <Textarea id="description" value={ticketContent?.ticketDescription || ''} onChange={(e) => setTicketContent(prev => prev ? {...prev, ticketDescription: e.target.value} : null)} rows={10} />
               </div>
             </>
           )}
