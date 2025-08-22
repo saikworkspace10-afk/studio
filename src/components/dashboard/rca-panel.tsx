@@ -10,7 +10,7 @@ import {
 } from '@/components/ui/sheet';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
-import { Bot, Sparkles, Ticket, Lightbulb, AlertTriangle, Zap, CheckCircle } from 'lucide-react';
+import { Bot, Sparkles, Ticket, Lightbulb, AlertTriangle, Zap, CheckCircle, ChevronDown } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useToast } from '@/hooks/use-toast';
 import { aiPoweredRCA, AIPoweredRCAOutput } from '@/ai/flows/ai-powered-rca';
@@ -18,6 +18,12 @@ import { TicketingDialog } from './ticketing-dialog';
 import type { Anomaly } from '@/types';
 import { Badge } from '@/components/ui/badge';
 import HistoricalKpiChart from './historical-kpi-chart';
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion"
 
 interface RcaPanelProps {
   anomaly: Anomaly | null;
@@ -71,8 +77,8 @@ export function RcaPanel({ anomaly, isOpen, onOpenChange }: RcaPanelProps) {
             </SheetDescription>
           </SheetHeader>
           <Separator />
-          <div className="flex-1 min-h-0 overflow-y-auto pr-6 -mr-6">
-            <div className="space-y-6 pt-4">
+          <div className="flex-1 min-h-0 overflow-y-auto pr-4 -mr-6">
+            <div className="space-y-4 pt-4">
               <div>
                 <h4 className="font-semibold mb-2">Anomaly Details</h4>
                 <p className="text-sm text-muted-foreground">{anomaly?.summary}</p>
@@ -85,7 +91,18 @@ export function RcaPanel({ anomaly, isOpen, onOpenChange }: RcaPanelProps) {
                 </div>
               </div>
 
-              {anomaly?.history && <HistoricalKpiChart history={anomaly.history} />}
+              {anomaly?.history && (
+                <Accordion type="single" collapsible className="w-full">
+                  <AccordionItem value="item-1">
+                    <AccordionTrigger className="text-sm font-semibold hover:no-underline">
+                      View 24-Hour Trend
+                    </AccordionTrigger>
+                    <AccordionContent>
+                      <HistoricalKpiChart history={anomaly.history} />
+                    </AccordionContent>
+                  </AccordionItem>
+                </Accordion>
+              )}
 
               {isLoading && (
                  <div className="space-y-4">
