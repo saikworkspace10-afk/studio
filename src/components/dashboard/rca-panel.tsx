@@ -23,6 +23,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion"
+import { Badge } from '@/components/ui/badge';
 
 interface RcaPanelProps {
   anomaly: Anomaly | null;
@@ -67,7 +68,7 @@ export function RcaPanel({ anomaly, isOpen, onOpenChange }: RcaPanelProps) {
   return (
     <>
       <Sheet open={isOpen} onOpenChange={onOpenChange}>
-        <SheetContent className="sm:max-w-2xl w-full flex flex-col">
+        <SheetContent className="w-full flex flex-col sm:max-w-2xl">
           <SheetHeader>
             <SheetTitle>AI-Powered Root Cause Analysis</SheetTitle>
             <SheetDescription>
