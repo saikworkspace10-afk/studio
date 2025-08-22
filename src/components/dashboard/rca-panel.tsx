@@ -72,7 +72,7 @@ export function RcaPanel({ anomaly, isOpen, onOpenChange }: RcaPanelProps) {
           </SheetHeader>
           <Separator />
           <div className="flex-1 min-h-0 overflow-y-auto pr-6 -mr-6">
-            <div className="space-y-4 pt-4">
+            <div className="space-y-6 pt-4">
               <div>
                 <h4 className="font-semibold mb-2">Anomaly Details</h4>
                 <p className="text-sm text-muted-foreground">{anomaly?.summary}</p>
@@ -86,8 +86,6 @@ export function RcaPanel({ anomaly, isOpen, onOpenChange }: RcaPanelProps) {
               </div>
 
               {anomaly?.history && <HistoricalKpiChart history={anomaly.history} />}
-
-              <Separator />
 
               {isLoading && (
                  <div className="space-y-4">
@@ -105,7 +103,8 @@ export function RcaPanel({ anomaly, isOpen, onOpenChange }: RcaPanelProps) {
               )}
               
               {rcaResult && (
-                <div className="space-y-4">
+                <div className="space-y-6">
+                    <Separator />
                     <div>
                         <h4 className="font-semibold mb-2 flex items-center gap-2"><Lightbulb className="w-4 h-4 text-yellow-500"/> Potential Causes</h4>
                         <ul className="list-disc list-inside text-sm text-muted-foreground space-y-1">
