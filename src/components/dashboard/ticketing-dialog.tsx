@@ -18,6 +18,7 @@ import { useToast } from '@/hooks/use-toast';
 import { generateTicket, GenerateTicketOutput } from '@/ai/flows/ai-assisted-ticketing';
 import type { Anomaly } from '@/types';
 import { TicketContext } from '@/context/ticket-context';
+import { Bot, Ticket } from 'lucide-react';
 
 interface TicketingDialogProps {
   isOpen: boolean;
