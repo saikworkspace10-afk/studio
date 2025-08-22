@@ -5,6 +5,13 @@ export type Region =
   | 'Mumbai_BKC'
   | 'Delhi_CP';
 
+export interface KpiHistory {
+  timestamp: string;
+  prb_util_percent: number;
+  latency_ms: number;
+  throughput_mbps: number;
+}
+
 export interface SiteKpi {
   site_id: string;
   lat: number;
@@ -16,6 +23,7 @@ export interface SiteKpi {
   drop_rate_percent: number;
   is_anomalous: boolean;
   timestamp: string;
+  history: KpiHistory[];
 }
 
 export interface Anomaly {
@@ -30,6 +38,7 @@ export interface Anomaly {
     value: number;
     unit: string;
   }[];
+  history: KpiHistory[];
 }
 
 export type TicketStatus = 'In Progress' | 'Completed' | 'Stopped';

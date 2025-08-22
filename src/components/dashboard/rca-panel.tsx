@@ -17,6 +17,7 @@ import { aiPoweredRCA, AIPoweredRCAOutput } from '@/ai/flows/ai-powered-rca';
 import { TicketingDialog } from './ticketing-dialog';
 import type { Anomaly } from '@/types';
 import { Badge } from '@/components/ui/badge';
+import HistoricalKpiChart from './historical-kpi-chart';
 
 interface RcaPanelProps {
   anomaly: Anomaly | null;
@@ -61,7 +62,7 @@ export function RcaPanel({ anomaly, isOpen, onOpenChange }: RcaPanelProps) {
   return (
     <>
       <Sheet open={isOpen} onOpenChange={onOpenChange}>
-        <SheetContent className="sm:max-w-xl w-full flex flex-col">
+        <SheetContent className="sm:max-w-2xl w-full flex flex-col">
           <SheetHeader>
             <SheetTitle>AI-Powered Root Cause Analysis</SheetTitle>
             <SheetDescription>
@@ -83,7 +84,9 @@ export function RcaPanel({ anomaly, isOpen, onOpenChange }: RcaPanelProps) {
                   ))}
                 </div>
               </div>
-              
+
+              {anomaly?.history && <HistoricalKpiChart history={anomaly.history} />}
+
               <Separator />
 
               {isLoading && (
