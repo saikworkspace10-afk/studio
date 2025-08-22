@@ -53,6 +53,28 @@ Each action should include a name, type, impact, and confidence level.
 
 It is MANDATORY to return both a "causes" array and an "actions" array. The "actions" array must not be empty. Provide concrete steps.
 
+Here is an example output:
+{
+  "causes": [
+    "High user density and traffic load exceeding cell capacity.",
+    "Interference from external sources or neighboring cells."
+  ],
+  "actions": [
+    {
+      "name": "Investigate backhaul for potential congestion",
+      "type": "investigate",
+      "impact": "Could alleviate latency and throughput issues if backhaul is the bottleneck.",
+      "confidence": 0.85
+    },
+    {
+      "name": "Adjust antenna tilt to optimize coverage",
+      "type": "adjust_tilt",
+      "impact": "May reduce interference and improve signal quality for targeted user areas.",
+      "confidence": 0.75
+    }
+  ]
+}
+
 Make sure the output is valid JSON and can be parsed by Javascript's JSON.parse function.
 `,
 });
