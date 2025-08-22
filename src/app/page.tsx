@@ -39,7 +39,7 @@ export default function Dashboard() {
              <Card className="p-4">
               <ThroughputChart data={filteredKpiData} />
             </Card>
-            <Card className="p-4 h-[420px]">
+            <Card className="p-4 h-[480px]">
               <MapView region={region} sites={filteredKpiData} />
             </Card>
           </div>

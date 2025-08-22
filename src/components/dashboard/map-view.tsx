@@ -28,6 +28,7 @@ const createIcon = (color: string) => L.icon({
 const redIcon = createIcon('red');
 const orangeIcon = createIcon('orange');
 const greenIcon = createIcon('green');
+const violetIcon = createIcon('violet'); // For predicted sites
 
 interface MapContainerWrapperProps {
   onMapReady: (map: L.Map) => void;
@@ -38,7 +39,7 @@ const MapContainerWrapper = memo(({ onMapReady }: MapContainerWrapperProps) => {
 
   useEffect(() => {
     let mapInstance: L.Map | null = null;
-    if (mapRef.current) {
+    if (mapRef.current && !mapRef.current.hasChildNodes()) { // Prevent re-initialization
       mapInstance = L.map(mapRef.current, {
         center: [20.5937, 78.9629],
         zoom: 5,
@@ -52,7 +53,7 @@ const MapContainerWrapper = memo(({ onMapReady }: MapContainerWrapperProps) => {
       onMapReady(mapInstance);
     }
     
-    // Cleanup function to remove the map instance
+    // Cleanup not strictly needed with the guard, but good practice
     return () => {
       if (mapInstance) {
         mapInstance.remove();
@@ -96,12 +97,12 @@ const MapView = ({ region, sites }: MapViewProps) => {
 
       // Add new markers
       sites.forEach(site => {
-        const icon = site.prb_util_percent > 85 ? redIcon :
-                     site.prb_util_percent > 60 ? orangeIcon : greenIcon;
+        // is_anomalous here can mean either a current real anomaly or a future predicted one.
+        const icon = site.is_anomalous ? redIcon : greenIcon;
         
         const marker = L.marker([site.lat, site.lon], { icon })
           .addTo(map)
-          .bindPopup(`<b>${site.site_id}</b><br/>PRB Utilization: ${site.prb_util_percent.toFixed(1)}%<br/>${site.is_anomalous ? 'Status: Anomalous' : 'Status: Normal'}`);
+          .bindPopup(`<b>${site.site_id}</b><br/>PRB Utilization: ${site.prb_util_percent.toFixed(1)}%<br/>${site.is_anomalous ? 'Status: At Risk' : 'Status: Normal'}`);
         
         markersRef.current.push(marker);
       });
