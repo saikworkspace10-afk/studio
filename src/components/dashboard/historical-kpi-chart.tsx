@@ -19,55 +19,57 @@ export default function HistoricalKpiChart({ history }: HistoricalKpiChartProps)
       <CardHeader className="p-4 pb-0">
         <CardTitle className="text-base font-semibold">24-Hour PRB Utilization Trend</CardTitle>
       </CardHeader>
-      <CardContent className="p-4 pt-2 h-60">
-        <ChartContainer
-          config={{
-            prb: {
-              label: 'PRB Util. (%)',
-              color: 'hsl(var(--primary))',
-            },
-          }}
-        >
-          <ResponsiveContainer width="100%" height="100%">
-            <LineChart
-              data={chartData}
-              margin={{
-                top: 5,
-                right: 10,
-                left: -20,
-                bottom: 0,
-              }}
+      <CardContent className="p-4 pt-2">
+        <div className="h-60 w-full overflow-y-auto">
+            <ChartContainer
+            config={{
+                prb: {
+                label: 'PRB Util. (%)',
+                color: 'hsl(var(--primary))',
+                },
+            }}
             >
-              <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border) / 0.5)" />
-              <XAxis
-                dataKey="time"
-                stroke="hsl(var(--muted-foreground))"
-                fontSize={10}
-                tickLine={false}
-                axisLine={false}
-                interval={5} // Show every 6th label (approx every 6 hours)
-              />
-              <YAxis
-                stroke="hsl(var(--muted-foreground))"
-                fontSize={10}
-                tickLine={false}
-                axisLine={false}
-                domain={[0, 100]}
-              />
-              <Tooltip
-                cursor={{ stroke: 'hsl(var(--primary))', strokeWidth: 1, strokeDasharray: '3 3' }}
-                content={<ChartTooltipContent indicator="dot" />}
-              />
-              <Line
-                type="monotone"
-                dataKey="prb"
-                stroke="hsl(var(--primary))"
-                strokeWidth={2}
-                dot={false}
-              />
-            </LineChart>
-          </ResponsiveContainer>
-        </ChartContainer>
+            <ResponsiveContainer width="100%" height={240}>
+                <LineChart
+                data={chartData}
+                margin={{
+                    top: 5,
+                    right: 20,
+                    left: -20,
+                    bottom: 0,
+                }}
+                >
+                <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border) / 0.5)" />
+                <XAxis
+                    dataKey="time"
+                    stroke="hsl(var(--muted-foreground))"
+                    fontSize={10}
+                    tickLine={false}
+                    axisLine={false}
+                    interval={5} // Show every 6th label (approx every 6 hours)
+                />
+                <YAxis
+                    stroke="hsl(var(--muted-foreground))"
+                    fontSize={10}
+                    tickLine={false}
+                    axisLine={false}
+                    domain={[0, 'dataMax + 10']}
+                />
+                <Tooltip
+                    cursor={{ stroke: 'hsl(var(--primary))', strokeWidth: 1, strokeDasharray: '3 3' }}
+                    content={<ChartTooltipContent indicator="dot" />}
+                />
+                <Line
+                    type="monotone"
+                    dataKey="prb"
+                    stroke="hsl(var(--primary))"
+                    strokeWidth={2}
+                    dot={false}
+                />
+                </LineChart>
+            </ResponsiveContainer>
+            </ChartContainer>
+        </div>
       </CardContent>
     </Card>
   );
