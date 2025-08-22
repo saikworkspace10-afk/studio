@@ -15,6 +15,7 @@ const SiteMetricSchema = z.object({
     prb_util_percent: z.number().describe('The current Physical Resource Block (PRB) utilization percentage.'),
     throughput_mbps: z.number().describe('The current average data throughput in Mbps.'),
     latency_ms: z.number().describe('The current average latency in milliseconds.'),
+    is_anomalous: z.boolean().describe('A flag indicating if the site is currently experiencing an anomaly.'),
 });
 
 const PredictSiteCongestionInputSchema = z.object({
@@ -45,21 +46,19 @@ const prompt = ai.definePrompt({
   output: { schema: PredictSiteCongestionOutputSchema },
   prompt: `You are an expert telecom network planning AI with a focus on cost optimization. Your task is to predict future network congestion hotspots for the '{{region}}' region, identifying sites where proactive optimization would be more cost-effective than building new infrastructure later.
 
-Analyze the list of all sites and their current metrics. Identify up to 3 sites that are most likely to experience significant service degradation in the near future.
+Analyze the list of all sites and their current metrics. Critically, you must ONLY select sites that are NOT currently anomalous (their \`is_anomalous\` flag is \`false\`). Your role is to predict *future* problems in currently stable sites, not to restate existing ones. Identify up to 3 such sites that are most likely to experience significant service degradation in the near future based on their strategic importance or usage trends.
 
 For each site you predict will become congested, you must provide:
 1.  **siteId**: The ID of the site.
 2.  **reason**: A strategic, cost-focused reason for the prediction. **Do not repeat the site's current metrics in the reason.** Instead, explain its strategic importance. For example: "This site serves a key business district; proactively managing its load is cheaper than a major capacity upgrade later," or "This site's location is critical for coverage in a growing residential zone, making optimization a priority to defer expensive new tower construction."
 3.  **confidence**: Your confidence in this prediction, from 0.0 to 1.0.
 
-Do not flag sites that are already critically congested unless you expect their situation to significantly worsen. Focus on predicting future problems where early intervention provides a strong financial or strategic advantage.
-
 Current site data:
 {{#each sites}}
-- Site ID: {{site_id}}, PRB Usage: {{prb_util_percent}}%, Throughput: {{throughput_mbps}} Mbps, Latency: {{latency_ms}} ms
+- Site ID: {{site_id}}, PRB Usage: {{prb_util_percent}}%, Throughput: {{throughput_mbps}} Mbps, Latency: {{latency_ms}} ms, Is Anomalous: {{is_anomalous}}
 {{/each}}
 
-Return a JSON object containing a list of predicted congested sites under the key "congestedSites". If no sites are predicted to be at risk, return an empty list.
+Return a JSON object containing a list of predicted congested sites under the key "congestedSites". If no non-anomalous sites are predicted to be at risk, return an empty list.
 `,
 });
 

@@ -51,7 +51,7 @@ export default function SitePredictionsPage() {
     try {
       const result = await predictSiteCongestion({ 
           region, 
-          sites: filteredKpiData.map(({site_id, prb_util_percent, throughput_mbps, latency_ms}) => ({site_id, prb_util_percent, throughput_mbps, latency_ms}))
+          sites: filteredKpiData.map(({site_id, prb_util_percent, throughput_mbps, latency_ms, is_anomalous}) => ({site_id, prb_util_percent, throughput_mbps, latency_ms, is_anomalous}))
       });
       setPredictions(result);
     } catch (error) {
