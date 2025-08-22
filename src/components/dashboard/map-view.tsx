@@ -65,14 +65,10 @@ const MapContainerWrapper = memo(({ onMapReady }: MapContainerWrapperProps) => {
 });
 MapContainerWrapper.displayName = 'MapContainerWrapper';
 
-// Update SiteKpi to include the optional is_predicted flag
-interface MapViewSite extends SiteKpi {
-  is_predicted?: boolean;
-}
 
 interface MapViewProps {
   region: Region;
-  sites: MapViewSite[];
+  sites: SiteKpi[];
 }
 
 const MapView = ({ region, sites }: MapViewProps) => {
@@ -101,22 +97,28 @@ const MapView = ({ region, sites }: MapViewProps) => {
       // Add new markers
       sites.forEach(site => {
         let icon;
-        let statusText;
+        let popupContent = `<b>${site.site_id}</b><br/>PRB Utilization: ${site.prb_util_percent.toFixed(1)}%`;
 
         if (site.is_predicted) {
             icon = violetIcon;
-            statusText = 'Status: Predicted Risk';
+            popupContent += `<br/>Status: Predicted Risk`;
+            if (site.prediction_reason) {
+              popupContent += `<br/><br/><b>Reason:</b> ${site.prediction_reason}`;
+            }
+            if (site.prediction_confidence) {
+              popupContent += `<br/><b>Confidence:</b> ${(site.prediction_confidence * 100).toFixed(0)}%`;
+            }
         } else if (site.is_anomalous) {
             icon = redIcon;
-            statusText = 'Status: Current Anomaly';
+            popupContent += `<br/>Status: Current Anomaly`;
         } else {
             icon = greenIcon;
-            statusText = 'Status: Normal';
+            popupContent += `<br/>Status: Normal`;
         }
         
         const marker = L.marker([site.lat, site.lon], { icon })
           .addTo(map)
-          .bindPopup(`<b>${site.site_id}</b><br/>PRB Utilization: ${site.prb_util_percent.toFixed(1)}%<br/>${statusText}`);
+          .bindPopup(popupContent);
         
         markersRef.current.push(marker);
       });

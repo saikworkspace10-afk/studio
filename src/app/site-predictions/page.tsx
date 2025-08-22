@@ -66,17 +66,21 @@ export default function SitePredictionsPage() {
     }
   };
 
-  const predictedSiteIds = useMemo(() => {
-    return new Set(predictions?.congestedSites.map(p => p.siteId));
-  }, [predictions]);
-
   const sitesForMap = useMemo(() => {
-    return filteredKpiData.map(site => ({
-      ...site,
-      // Add a new property to distinguish predicted sites
-      is_predicted: predictedSiteIds.has(site.site_id),
-    }));
-  }, [filteredKpiData, predictedSiteIds]);
+    const predictionMap = new Map(
+      predictions?.congestedSites.map(p => [p.siteId, p])
+    );
+
+    return filteredKpiData.map(site => {
+      const prediction = predictionMap.get(site.site_id);
+      return {
+        ...site,
+        is_predicted: !!prediction,
+        prediction_reason: prediction?.reason,
+        prediction_confidence: prediction?.confidence,
+      };
+    });
+  }, [filteredKpiData, predictions]);
 
 
   return (
