@@ -22,7 +22,7 @@ const AIPoweredRCAOutputSchema = z.object({
   actions: z.array(
     z.object({
       name: z.string().describe('The name of the action to take.'),
-      type: z.string().describe('The type of action to take.'),
+      type: z.string().describe('The type of action to take. Examples: "investigate", "adjust_tilt", "add_capacity"'),
       impact: z.string().describe('The expected impact of the action.'),
       confidence: z.number().describe('The confidence level in the action being effective (0-1).'),
     })
@@ -50,6 +50,8 @@ Consider factors such as KPI metrics, alarms, neighbor cell relationships, and c
 
 Return a JSON object containing a list of possible root causes and a list of recommended actions.
 Each action should include a name, type, impact, and confidence level.
+
+It is MANDATORY to return both a "causes" array and an "actions" array. The "actions" array must not be empty. Provide concrete steps.
 
 Make sure the output is valid JSON and can be parsed by Javascript's JSON.parse function.
 `,

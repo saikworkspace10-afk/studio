@@ -129,31 +129,33 @@ export function RcaPanel({ anomaly, isOpen, onOpenChange }: RcaPanelProps) {
                             {rcaResult.causes.map((cause, index) => <li key={index}>{cause}</li>)}
                         </ul>
                     </div>
-                    <div>
-                        <h4 className="font-semibold mb-2 flex items-center gap-2"><CheckCircle className="w-4 h-4 text-green-500"/> Recommended Actions</h4>
-                         <div className="space-y-2">
-                            {rcaResult.actions.map((action, index) => (
-                                <div key={index} className="p-3 border rounded-lg bg-background">
-                                    <div className="flex items-start justify-between">
-                                        <div className="flex items-center gap-2">
-                                          {getIconForActionType(action.type)}
-                                          <p className="font-semibold text-sm">{action.name}</p>
-                                        </div>
-                                        <Badge variant={action.confidence > 0.8 ? 'default' : 'secondary'}>
-                                            {(action.confidence * 100).toFixed(0)}% Conf.
-                                        </Badge>
-                                    </div>
-                                    <p className="text-xs text-muted-foreground mt-1 pl-6">{action.impact}</p>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
+                    {rcaResult.actions && rcaResult.actions.length > 0 && (
+                      <div>
+                          <h4 className="font-semibold mb-2 flex items-center gap-2"><CheckCircle className="w-4 h-4 text-green-500"/> Recommended Actions</h4>
+                          <div className="space-y-2">
+                              {rcaResult.actions.map((action, index) => (
+                                  <div key={index} className="p-3 border rounded-lg bg-background">
+                                      <div className="flex items-start justify-between">
+                                          <div className="flex items-center gap-2">
+                                            {getIconForActionType(action.type)}
+                                            <p className="font-semibold text-sm">{action.name}</p>
+                                          </div>
+                                          <Badge variant={action.confidence > 0.8 ? 'default' : 'secondary'}>
+                                              {(action.confidence * 100).toFixed(0)}% Conf.
+                                          </Badge>
+                                      </div>
+                                      <p className="text-xs text-muted-foreground mt-1 pl-6">{action.impact}</p>
+                                  </div>
+                              ))}
+                          </div>
+                      </div>
+                    )}
                 </div>
               )}
             </div>
           </div>
           <SheetFooter className="mt-auto pt-4 border-t -mb-6 pb-6 -ml-6 -mr-6 px-6">
-            {rcaResult ? (
+            {rcaResult && rcaResult.actions && rcaResult.actions.length > 0 ? (
               <Button className="w-full" onClick={() => setIsTicketDialogOpen(true)}>
                 <Ticket className="mr-2 h-4 w-4" /> Create Ticket
               </Button>
