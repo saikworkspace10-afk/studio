@@ -1,3 +1,4 @@
+
 'use client';
 import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
@@ -94,21 +95,12 @@ const MapView = ({ region, sites }: MapViewProps) => {
       markersRef.current.forEach(marker => marker.remove());
       markersRef.current = [];
 
-      // Add new markers
+      // Add new markers for all sites
       sites.forEach(site => {
         let icon;
         let popupContent = `<b>${site.site_id}</b><br/>PRB Utilization: ${site.prb_util_percent.toFixed(1)}%`;
 
-        if (site.is_predicted) {
-            icon = violetIcon;
-            popupContent += `<br/>Status: Predicted Risk`;
-            if (site.prediction_reason) {
-              popupContent += `<br/><br/><b>Reason:</b> ${site.prediction_reason}`;
-            }
-            if (site.prediction_confidence) {
-              popupContent += `<br/><b>Confidence:</b> ${(site.prediction_confidence * 100).toFixed(0)}%`;
-            }
-        } else if (site.is_anomalous) {
+        if (site.is_anomalous) {
             icon = redIcon;
             popupContent += `<br/>Status: Current Anomaly`;
         } else {
@@ -121,6 +113,22 @@ const MapView = ({ region, sites }: MapViewProps) => {
           .bindPopup(popupContent);
         
         markersRef.current.push(marker);
+
+        // If the site is ALSO predicted, add a second marker
+        if (site.is_predicted) {
+            let predictedPopupContent = `<b>${site.site_id}</b><br/>Status: Predicted Risk`;
+            if (site.prediction_reason) {
+              predictedPopupContent += `<br/><br/><b>Reason:</b> ${site.prediction_reason}`;
+            }
+            if (site.prediction_confidence) {
+              predictedPopupContent += `<br/><b>Confidence:</b> ${(site.prediction_confidence * 100).toFixed(0)}%`;
+            }
+            const predictedMarker = L.marker([site.lat, site.lon], { icon: violetIcon, zIndexOffset: 1000 })
+              .addTo(map)
+              .bindPopup(predictedPopupContent);
+            
+            markersRef.current.push(predictedMarker);
+        }
       });
     }
   }, [sites, map]);
