@@ -25,7 +25,7 @@ export type PredictSiteCongestionInput = z.infer<typeof PredictSiteCongestionInp
 
 const PredictedCongestionSchema = z.object({
   siteId: z.string().describe('The ID of the site predicted to have future congestion.'),
-  reason: z.string().describe('A clear, concise explanation for why this site was flagged for future congestion.'),
+  reason: z.string().describe('A clear, concise explanation for why this site was flagged for future congestion. This explanation should focus on the strategic importance and cost-saving implications of addressing the issue, rather than just repeating the current metrics.'),
   confidence: z.number().min(0).max(1).describe('The confidence level of the prediction, from 0.0 to 1.0.'),
 });
 
@@ -43,16 +43,16 @@ const prompt = ai.definePrompt({
   name: 'predictSiteCongestionPrompt',
   input: { schema: PredictSiteCongestionInputSchema },
   output: { schema: PredictSiteCongestionOutputSchema },
-  prompt: `You are an expert telecom network planning AI. Your task is to predict future network congestion hotspots for the next 24 hours based on the provided current site metrics for the '{{region}}' region.
+  prompt: `You are an expert telecom network planning AI with a focus on cost optimization. Your task is to predict future network congestion hotspots for the '{{region}}' region, identifying sites where proactive optimization would be more cost-effective than building new infrastructure later.
 
-Analyze the list of all sites and their current metrics. Based on your general knowledge of network traffic patterns (e.g., business districts being busy during work hours, residential areas in the evening, special events), identify up to 3 sites that are most likely to experience high PRB utilization (>80%) or significant service degradation in the near future, even if their current metrics are not critical.
+Analyze the list of all sites and their current metrics. Identify up to 3 sites that are most likely to experience significant service degradation in the near future.
 
 For each site you predict will become congested, you must provide:
 1.  **siteId**: The ID of the site.
-2.  **reason**: A brief, specific reason for the prediction. Do not repeat the site ID or its current metrics in the reason. For example: "This site is in a major business district and is likely to see a surge in traffic during upcoming business hours," or "The low throughput relative to its neighbors suggests a potential backhaul issue that will worsen with increased traffic."
+2.  **reason**: A strategic, cost-focused reason for the prediction. **Do not repeat the site's current metrics in the reason.** Instead, explain its strategic importance. For example: "This site serves a key business district; proactively managing its load is cheaper than a major capacity upgrade later," or "This site's location is critical for coverage in a growing residential zone, making optimization a priority to defer expensive new tower construction."
 3.  **confidence**: Your confidence in this prediction, from 0.0 to 1.0.
 
-Do not flag sites that are already critically congested unless you expect their situation to significantly worsen. Focus on predicting *future* problems.
+Do not flag sites that are already critically congested unless you expect their situation to significantly worsen. Focus on predicting future problems where early intervention provides a strong financial or strategic advantage.
 
 Current site data:
 {{#each sites}}
