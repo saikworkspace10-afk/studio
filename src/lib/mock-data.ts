@@ -7,24 +7,65 @@ const regions: Record<Exclude<Region, 'All'>, { lat: number; lon: number }> = {
   Delhi_CP: { lat: 28.6304, lon: 77.2177 },
 };
 
-const generateRandomKpi = (base: number, variance: number) =>
-  base + (Math.random() - 0.5) * variance;
+const generateRandomInRange = (min: number, max: number) =>
+  Math.random() * (max - min) + min;
+
+// Determines the type of site to generate
+type SiteProfile = 'Normal' | 'Minor' | 'Major' | 'Critical';
+
+const getSiteProfile = (): SiteProfile => {
+  const rand = Math.random();
+  if (rand < 0.05) return 'Critical'; // 5% chance
+  if (rand < 0.15) return 'Major';    // 10% chance
+  if (rand < 0.30) return 'Minor';     // 15% chance
+  return 'Normal';                   // 70% chance
+};
+
 
 export const generateKpiData = (): SiteKpi[] => {
   return Object.entries(regions)
     .flatMap(([regionName, coords]) =>
       Array.from({ length: 20 }, (_, i) => {
-        const isAnomalous = Math.random() < 0.15;
+        const profile = getSiteProfile();
+        let throughput_mbps, latency_ms, prb_util_percent, drop_rate_percent;
+
+        switch (profile) {
+          case 'Critical':
+            throughput_mbps = generateRandomInRange(20, 60);
+            latency_ms = generateRandomInRange(80, 150);
+            prb_util_percent = generateRandomInRange(85, 98);
+            drop_rate_percent = generateRandomInRange(3, 8);
+            break;
+          case 'Major':
+            throughput_mbps = generateRandomInRange(50, 100);
+            latency_ms = generateRandomInRange(60, 80);
+            prb_util_percent = generateRandomInRange(75, 85);
+            drop_rate_percent = generateRandomInRange(2, 4);
+            break;
+          case 'Minor':
+            throughput_mbps = generateRandomInRange(80, 120);
+            latency_ms = generateRandomInRange(45, 60);
+            prb_util_percent = generateRandomInRange(65, 75);
+            drop_rate_percent = generateRandomInRange(1.5, 2.5);
+            break;
+          default: // Normal
+            throughput_mbps = generateRandomInRange(120, 250);
+            latency_ms = generateRandomInRange(25, 45);
+            prb_util_percent = generateRandomInRange(30, 65);
+            drop_rate_percent = generateRandomInRange(0.5, 1.5);
+            break;
+        }
+
         return {
           site_id: `${regionName.substring(0, 3).toUpperCase()}-${String(i + 1).padStart(3, '0')}`,
           lat: coords.lat + (Math.random() - 0.5) * 0.1,
           lon: coords.lon + (Math.random() - 0.5) * 0.1,
           region: regionName as Exclude<Region, 'All'>,
-          throughput_mbps: generateRandomKpi(150, 50),
-          latency_ms: generateRandomKpi(isAnomalous ? 80 : 35, 10),
-          prb_util_percent: generateRandomKpi(isAnomalous ? 90 : 55, 15),
-          drop_rate_percent: generateRandomKpi(isAnomalous ? 2.5 : 1.2, 0.5),
-          is_anomalous: isAnomalous,
+          throughput_mbps,
+          latency_ms,
+          prb_util_percent,
+          drop_rate_percent,
+          is_anomalous: profile !== 'Normal',
           timestamp: new Date().toISOString(),
         };
       })
@@ -35,27 +76,19 @@ export const generateAnomalyData = (kpiData: SiteKpi[]): Anomaly[] => {
   return kpiData
     .filter((d) => d.is_anomalous)
     .map((d, i) => {
-      const severity = (['Critical', 'Major', 'Minor'] as const)[Math.floor(Math.random() * 3)];
-      let summary = '';
+      let severity: Anomaly['severity'];
+      let summary: string;
 
-      switch (severity) {
-        case 'Critical':
-          summary = `Critical PRB utilization at ${d.prb_util_percent.toFixed(1)}% causing severe service degradation.`;
-          break;
-        case 'Major':
-          summary = `Major latency spike (${d.latency_ms.toFixed(1)}ms) and high drop rate indicating potential hardware fault.`;
-          break;
-        case 'Minor':
-          summary = `Minor PRB utilization increase to ${d.prb_util_percent.toFixed(1)}%, suggesting monitoring for capacity issues.`;
-          break;
-      }
-      
-      // Fallback for edge cases
-      if (!summary) {
-         summary =
-          d.prb_util_percent > 85
-            ? 'High PRB utilization suggesting capacity congestion.'
-            : 'High latency and drop rate indicating potential interference or hardware issue.';
+      // Determine severity based on the more realistic PRB util value
+      if (d.prb_util_percent > 85) {
+        severity = 'Critical';
+        summary = `Critical PRB utilization at ${d.prb_util_percent.toFixed(1)}% and low throughput causing severe service degradation.`;
+      } else if (d.prb_util_percent > 75) {
+        severity = 'Major';
+        summary = `Major latency spike (${d.latency_ms.toFixed(1)}ms) and high PRB utilization indicating potential backhaul congestion.`;
+      } else {
+        severity = 'Minor';
+        summary = `Minor increase in latency to ${d.latency_ms.toFixed(1)}ms and drop rate; monitoring is recommended.`;
       }
 
       return {
