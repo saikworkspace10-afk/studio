@@ -88,6 +88,7 @@ export const generateKpiData = (): SiteKpi[] => {
         lon: coords.lon + (Math.random() - 0.5) * 0.1,
         region: regionName as Exclude<Region, 'All'>,
         ...kpis,
+        capex_usd: generateRandomInRange(50000, 150000),
         is_anomalous: profile !== 'Normal',
         timestamp: now.toISOString(),
         history,

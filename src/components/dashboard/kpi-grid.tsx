@@ -1,7 +1,7 @@
 'use client';
 import { useMemo } from 'react';
 import KpiCard from './kpi-card';
-import { Gauge, Clock, ArrowDownCircle, BarChart } from 'lucide-react';
+import { Gauge, Clock, ArrowDownCircle, BarChart, DollarSign } from 'lucide-react';
 import type { SiteKpi } from '@/types';
 
 interface KpiGridProps {
@@ -9,13 +9,14 @@ interface KpiGridProps {
 }
 
 export default function KpiGrid({ data }: KpiGridProps) {
-  const averageKpis = useMemo(() => {
+  const aggregateKpis = useMemo(() => {
     if (data.length === 0) {
       return {
         throughput: 0,
         latency: 0,
         dropRate: 0,
         prbUtilization: 0,
+        totalCapex: 0,
       };
     }
     const total = data.reduce(
@@ -24,42 +25,62 @@ export default function KpiGrid({ data }: KpiGridProps) {
         latency: acc.latency + curr.latency_ms,
         dropRate: acc.dropRate + curr.drop_rate_percent,
         prbUtilization: acc.prbUtilization + curr.prb_util_percent,
+        capex: acc.capex + curr.capex_usd,
       }),
-      { throughput: 0, latency: 0, dropRate: 0, prbUtilization: 0 }
+      { throughput: 0, latency: 0, dropRate: 0, prbUtilization: 0, capex: 0 }
     );
+    
+    const count = data.length;
     return {
-      throughput: total.throughput / data.length,
-      latency: total.latency / data.length,
-      dropRate: total.dropRate / data.length,
-      prbUtilization: total.prbUtilization / data.length,
+      throughput: total.throughput / count,
+      latency: total.latency / count,
+      dropRate: total.dropRate / count,
+      prbUtilization: total.prbUtilization / count,
+      totalCapex: total.capex,
     };
   }, [data]);
 
+  const formatCurrency = (value: number) => {
+    if (value >= 1_000_000) {
+      return `$${(value / 1_000_000).toFixed(2)}M`;
+    }
+    if (value >= 1_000) {
+      return `$${(value / 1_000).toFixed(1)}K`;
+    }
+    return `$${value}`;
+  }
+
   return (
-    <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+    <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-5">
       <KpiCard
         title="Avg. Throughput"
-        value={`${averageKpis.throughput.toFixed(1)} Mbps`}
+        value={`${aggregateKpis.throughput.toFixed(1)} Mbps`}
         description="Average user download speed"
         Icon={Gauge}
       />
       <KpiCard
         title="Avg. Latency"
-        value={`${averageKpis.latency.toFixed(1)} ms`}
+        value={`${aggregateKpis.latency.toFixed(1)} ms`}
         description="Round-trip time for data packets"
         Icon={Clock}
       />
       <KpiCard
         title="Avg. Drop Rate"
-        value={`${averageKpis.dropRate.toFixed(2)}%`}
+        value={`${aggregateKpis.dropRate.toFixed(2)}%`}
         description="Percentage of dropped connections"
         Icon={ArrowDownCircle}
       />
       <KpiCard
         title="Avg. PRB Utilization"
-        value={`${averageKpis.prbUtilization.toFixed(1)}%`}
+        value={`${aggregateKpis.prbUtilization.toFixed(1)}%`}
         description="Physical resource block usage"
         Icon={BarChart}
+      />
+       <KpiCard
+        title="Total Capex"
+        value={formatCurrency(aggregateKpis.totalCapex)}
+        description="Total capital expenditure"
+        Icon={DollarSign}
       />
     </div>
   );
