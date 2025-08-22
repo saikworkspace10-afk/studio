@@ -57,30 +57,35 @@ export default function KpiGrid({ data }: KpiGridProps) {
         value={`${aggregateKpis.throughput.toFixed(1)} Mbps`}
         description="Average user download speed"
         Icon={Gauge}
+        iconColor="text-green-500"
       />
       <KpiCard
         title="Avg. Latency"
         value={`${aggregateKpis.latency.toFixed(1)} ms`}
         description="Round-trip time for data packets"
         Icon={Clock}
+        iconColor="text-yellow-500"
       />
       <KpiCard
         title="Avg. Drop Rate"
         value={`${aggregateKpis.dropRate.toFixed(2)}%`}
         description="Percentage of dropped connections"
         Icon={ArrowDownCircle}
+        iconColor="text-red-500"
       />
       <KpiCard
         title="Avg. PRB Utilization"
         value={`${aggregateKpis.prbUtilization.toFixed(1)}%`}
         description="Physical resource block usage"
         Icon={BarChart}
+        iconColor="text-blue-500"
       />
        <KpiCard
         title="Total Capex"
         value={formatCurrency(aggregateKpis.totalCapex)}
         description="Total capital expenditure"
         Icon={DollarSign}
+        iconColor="text-indigo-500"
       />
     </div>
   );
