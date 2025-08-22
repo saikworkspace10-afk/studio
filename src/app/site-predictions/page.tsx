@@ -73,8 +73,8 @@ export default function SitePredictionsPage() {
   const sitesForMap = useMemo(() => {
     return filteredKpiData.map(site => ({
       ...site,
-      // Override anomalous status if it's in the prediction list
-      is_anomalous: predictedSiteIds.has(site.site_id) || site.is_anomalous
+      // Add a new property to distinguish predicted sites
+      is_predicted: predictedSiteIds.has(site.site_id),
     }));
   }, [filteredKpiData, predictedSiteIds]);
 

@@ -25,6 +25,7 @@ export interface SiteKpi {
   timestamp: string;
   history: KpiHistory[];
   capex_usd: number;
+  is_predicted?: boolean;
 }
 
 export interface Anomaly {

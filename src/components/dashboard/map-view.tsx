@@ -26,7 +26,6 @@ const createIcon = (color: string) => L.icon({
 });
 
 const redIcon = createIcon('red');
-const orangeIcon = createIcon('orange');
 const greenIcon = createIcon('green');
 const violetIcon = createIcon('violet'); // For predicted sites
 
@@ -66,10 +65,14 @@ const MapContainerWrapper = memo(({ onMapReady }: MapContainerWrapperProps) => {
 });
 MapContainerWrapper.displayName = 'MapContainerWrapper';
 
+// Update SiteKpi to include the optional is_predicted flag
+interface MapViewSite extends SiteKpi {
+  is_predicted?: boolean;
+}
 
 interface MapViewProps {
   region: Region;
-  sites: SiteKpi[];
+  sites: MapViewSite[];
 }
 
 const MapView = ({ region, sites }: MapViewProps) => {
@@ -97,12 +100,23 @@ const MapView = ({ region, sites }: MapViewProps) => {
 
       // Add new markers
       sites.forEach(site => {
-        // is_anomalous here can mean either a current real anomaly or a future predicted one.
-        const icon = site.is_anomalous ? redIcon : greenIcon;
+        let icon;
+        let statusText;
+
+        if (site.is_predicted) {
+            icon = violetIcon;
+            statusText = 'Status: Predicted Risk';
+        } else if (site.is_anomalous) {
+            icon = redIcon;
+            statusText = 'Status: Current Anomaly';
+        } else {
+            icon = greenIcon;
+            statusText = 'Status: Normal';
+        }
         
         const marker = L.marker([site.lat, site.lon], { icon })
           .addTo(map)
-          .bindPopup(`<b>${site.site_id}</b><br/>PRB Utilization: ${site.prb_util_percent.toFixed(1)}%<br/>${site.is_anomalous ? 'Status: At Risk' : 'Status: Normal'}`);
+          .bindPopup(`<b>${site.site_id}</b><br/>PRB Utilization: ${site.prb_util_percent.toFixed(1)}%<br/>${statusText}`);
         
         markersRef.current.push(marker);
       });
