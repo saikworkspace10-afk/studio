@@ -7,37 +7,23 @@ import { SidebarInset } from '@/components/ui/sidebar';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
-import { BrainCircuit, CheckCircle, AlertTriangle, Sparkles } from 'lucide-react';
-import type { Region, SiteKpi, Anomaly } from '@/types';
+import { BrainCircuit, CheckCircle, AlertTriangle } from 'lucide-react';
+import type { Region, SiteKpi } from '@/types';
 import { generateKpiData } from '@/lib/mock-data';
 import { predictSiteCongestion, PredictSiteCongestionOutput } from '@/ai/flows/site-prediction-flow';
 import { useToast } from '@/hooks/use-toast';
 import { Badge } from '@/components/ui/badge';
-import { RcaPanel } from '@/components/dashboard/rca-panel';
 
 const MapView = dynamic(() => import('@/components/dashboard/map-view'), {
   ssr: false,
   loading: () => <Skeleton className="h-full w-full" />,
 });
 
-// A type for the object we'll use to trigger the RCA panel
-type ProactiveAnalysisTarget = {
-  id: string;
-  site_id: string;
-  summary: string;
-  kpis: [],
-  history: [],
-  region: Exclude<Region, "All">,
-  severity: 'Critical' | 'Major' | 'Minor',
-  start_ts: string,
-}
-
 export default function SitePredictionsPage() {
   const [region, setRegion] = useState<Region>('All');
   const [kpiData, setKpiData] = useState<SiteKpi[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [predictions, setPredictions] = useState<PredictSiteCongestionOutput | null>(null);
-  const [selectedAnalysis, setSelectedAnalysis] = useState<ProactiveAnalysisTarget | null>(null);
   const { toast } = useToast();
 
   useEffect(() => {
@@ -96,25 +82,6 @@ export default function SitePredictionsPage() {
     });
   }, [filteredKpiData, predictions]);
 
-  const handleProactiveAnalysis = (prediction: {siteId: string; reason: string}) => {
-    const site = filteredKpiData.find(s => s.site_id === prediction.siteId);
-    if (!site) return;
-
-    // Create a synthetic "anomaly" object to pass to the RCA panel
-    const target: ProactiveAnalysisTarget = {
-      id: `PRED-${prediction.siteId}`,
-      site_id: prediction.siteId,
-      summary: `Proactive analysis based on predicted risk: "${prediction.reason}"`,
-      kpis: [],
-      history: [],
-      region: site.region,
-      severity: 'Major', // Predictions are implicitly major/critical
-      start_ts: new Date().toISOString()
-    };
-    setSelectedAnalysis(target);
-  };
-
-
   return (
     <SidebarInset>
       <div className="flex h-full flex-col">
@@ -170,12 +137,6 @@ export default function SitePredictionsPage() {
                                     </Badge>
                                 </div>
                                 <p className="text-xs text-muted-foreground mt-1 pl-6">{pred.reason}</p>
-                                <div className="text-right mt-2">
-                                  <Button size="sm" variant="outline" onClick={() => handleProactiveAnalysis(pred)}>
-                                    <Sparkles className="mr-2 h-4 w-4" />
-                                    Proactive Analysis
-                                  </Button>
-                                </div>
                            </div>
                         )) : (
                              <div className="flex flex-col items-center justify-center h-full text-center">
@@ -192,16 +153,6 @@ export default function SitePredictionsPage() {
           </div>
         </main>
       </div>
-      {selectedAnalysis && (
-        <RcaPanel
-          // The RcaPanel expects an Anomaly, so we cast our synthetic object
-          anomaly={selectedAnalysis as Anomaly}
-          isOpen={!!selectedAnalysis}
-          onOpenChange={(open) => {
-            if (!open) setSelectedAnalysis(null);
-          }}
-        />
-      )}
     </SidebarInset>
   );
 }
