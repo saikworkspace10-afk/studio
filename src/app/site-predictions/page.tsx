@@ -6,7 +6,7 @@ import { SidebarInset } from '@/components/ui/sidebar';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
-import { BrainCircuit, Lightbulb, AlertTriangle, CheckCircle } from 'lucide-react';
+import { BrainCircuit, CheckCircle, AlertTriangle } from 'lucide-react';
 import type { Region, SiteKpi } from '@/types';
 import { generateKpiData } from '@/lib/mock-data';
 import { predictSiteCongestion, PredictSiteCongestionOutput } from '@/ai/flows/site-prediction-flow';

@@ -8,7 +8,7 @@
  */
 
 import { ai } from '@/ai/genkit';
-import { z } from 'genkit';
+import { z } from 'zod';
 
 const SiteMetricSchema = z.object({
     site_id: z.string().describe('The unique identifier for the cell site.'),
@@ -49,7 +49,7 @@ Analyze the list of all sites and their current metrics. Based on your general k
 
 For each site you predict will become congested, you must provide:
 1.  **siteId**: The ID of the site.
-2.  **reason**: A brief, specific reason for the prediction. For example, "This site is in a major business district and is likely to see a surge in traffic during upcoming business hours," or "Despite acceptable PRB now, the low throughput relative to neighbors suggests a potential backhaul issue that will worsen with traffic."
+2.  **reason**: A brief, specific reason for the prediction. Do not repeat the site ID or its current metrics in the reason. For example: "This site is in a major business district and is likely to see a surge in traffic during upcoming business hours," or "The low throughput relative to its neighbors suggests a potential backhaul issue that will worsen with increased traffic."
 3.  **confidence**: Your confidence in this prediction, from 0.0 to 1.0.
 
 Do not flag sites that are already critically congested unless you expect their situation to significantly worsen. Focus on predicting *future* problems.
