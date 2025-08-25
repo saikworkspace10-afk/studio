@@ -65,11 +65,11 @@ export function TicketDetailsDialog({ isOpen, onOpenChange, ticket }: TicketDeta
                 </div>
                 <div className="space-y-1">
                     <h4 className="font-semibold">Severity</h4>
-                    <p><Badge variant={getSeverityVariant(ticket.severity)}>{ticket.severity}</Badge></p>
+                    <Badge variant={getSeverityVariant(ticket.severity)}>{ticket.severity}</Badge>
                 </div>
                 <div className="space-y-1">
                     <h4 className="font-semibold">Status</h4>
-                    <p><Badge variant={getStatusVariant(ticket.status)}>{ticket.status}</Badge></p>
+                    <Badge variant={getStatusVariant(ticket.status)}>{ticket.status}</Badge>
                 </div>
              </div>
              <div className="space-y-1">
