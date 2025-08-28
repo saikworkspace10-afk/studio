@@ -7,7 +7,7 @@ const nextConfig: NextConfig = {
   },
   eslint: {
     ignoreDuringBuilds: true,
-  },
+g  },
   images: {
     remotePatterns: [
       {
@@ -19,7 +19,7 @@ const nextConfig: NextConfig = {
     ],
   },
   webpack: (config, { isServer }) => {
-    if (!isServer) {
+    if (isServer) {
       // Fix for react-leaflet issue with Next.js 13+
       config.externals.push('leaflet');
     }
