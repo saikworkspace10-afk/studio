@@ -38,29 +38,29 @@ export function TicketingDialog({ isOpen, onOpenChange, anomaly, rcaResult }: Ti
 
 
   useEffect(() => {
+    const fetchTicketContent = async () => {
+      setIsLoading(true);
+      setTicketContent(null);
+      try {
+        const result = await generateTicket({
+          siteId: anomaly.site_id,
+          rcaSummary: rcaResult.causes.join(' '),
+          recommendedActions: rcaResult.actions.map(a => a.name).join(', '),
+        });
+        setTicketContent(result);
+      } catch (error) {
+        console.error('Ticket generation failed:', error);
+        toast({
+          variant: 'destructive',
+          title: 'Ticket Generation Failed',
+          description: 'Could not generate ticket content.',
+        });
+        onOpenChange(false);
+      } finally {
+        setIsLoading(false);
+      }
+    };
     if (isOpen) {
-      const fetchTicketContent = async () => {
-        setIsLoading(true);
-        setTicketContent(null);
-        try {
-          const result = await generateTicket({
-            siteId: anomaly.site_id,
-            rcaSummary: rcaResult.causes.join(' '),
-            recommendedActions: rcaResult.actions.map(a => a.name).join(', '),
-          });
-          setTicketContent(result);
-        } catch (error) {
-          console.error('Ticket generation failed:', error);
-          toast({
-            variant: 'destructive',
-            title: 'Ticket Generation Failed',
-            description: 'Could not generate ticket content.',
-          });
-          onOpenChange(false);
-        } finally {
-          setIsLoading(false);
-        }
-      };
       fetchTicketContent();
     }
   }, [isOpen, anomaly, rcaResult, toast, onOpenChange]);
