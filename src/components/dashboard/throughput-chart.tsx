@@ -29,7 +29,8 @@ export default function ThroughputChart({ data }: ThroughputChartProps) {
 
   const getColor = (prb: number) => {
     if (prb >= 85) return 'hsl(var(--destructive))';
-    return 'hsl(var(--primary))';
+    if (prb > 70) return 'hsl(var(--primary))';
+    return 'hsl(var(--chart-2))';
   };
 
   const chartConfig = {
@@ -51,7 +52,7 @@ export default function ThroughputChart({ data }: ThroughputChartProps) {
                   data={chartData}
                   layout="vertical"
                   margin={{ top: 5, right: 30, left: 20, bottom: 5 }}
-                  barCategoryGap="50%"
+                  barCategoryGap="30%"
                 >
                   <Tooltip
                     cursor={{ fill: 'hsl(var(--muted))' }}
