@@ -1,3 +1,4 @@
+
 'use client';
 import {
   BarChart,
@@ -19,7 +20,7 @@ interface ThroughputChartProps {
 
 export default function ThroughputChart({ data }: ThroughputChartProps) {
   const chartData = data
-    .filter(d => d.is_anomalous || d.prb_util_percent > 75)
+    .filter(d => d.is_anomalous || d.prb_util_percent > 70)
     .sort((a, b) => a.prb_util_percent - b.prb_util_percent) // Sort ascending for horizontal display
     .slice(0, 10)
     .map((d) => ({
@@ -29,7 +30,7 @@ export default function ThroughputChart({ data }: ThroughputChartProps) {
 
   const getColor = (prb: number) => {
     if (prb >= 85) return 'hsl(var(--destructive))';
-    if (prb >= 60) return 'hsl(var(--chart-4))';
+    if (prb >= 70) return 'hsl(var(--chart-4))';
     return 'hsl(var(--chart-2))';
   };
 
