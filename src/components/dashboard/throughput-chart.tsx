@@ -46,8 +46,8 @@ export default function ThroughputChart({ data }: ThroughputChartProps) {
       <CardHeader>
         <CardTitle>Top Sites by PRB Utilization</CardTitle>
       </CardHeader>
-      <CardContent className="pl-2 pr-6 flex-1">
-        <ChartContainer config={chartConfig} className="w-full h-full min-h-[200px]">
+      <CardContent className="pl-2 pr-6 flex-1 flex">
+        <ChartContainer config={chartConfig} className="w-full h-full">
             <ResponsiveContainer width="100%" height="100%">
               {chartData.length > 0 ? (
                 <BarChart
