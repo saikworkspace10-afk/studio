@@ -20,7 +20,7 @@ interface ThroughputChartProps {
 export default function ThroughputChart({ data }: ThroughputChartProps) {
   const chartData = data
     .filter(d => d.is_anomalous || d.prb_util_percent > 70)
-    .sort((a, b) => a.prb_util_percent - b.prb_util_percent) // Sort ascending for horizontal display
+    .sort((a, b) => a.prb_util_percent - b.prb_util_percent)
     .slice(0, 10)
     .map((d) => ({
       name: d.site_id,
