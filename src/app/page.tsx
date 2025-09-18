@@ -34,6 +34,14 @@ export default function Dashboard() {
       <div className="flex h-full flex-col">
         <AppHeader region={region} setRegion={setRegion} />
         <main className="flex-1 space-y-4 overflow-y-auto p-4 md:p-8 pt-6">
+          <div className="flex items-center justify-between">
+            <div>
+              <h2 className="text-2xl font-bold tracking-tight">Dashboard</h2>
+              <p className="text-muted-foreground">
+                A high-level overview of network performance and health.
+              </p>
+            </div>
+          </div>
           <KpiGrid data={filteredKpiData} />
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-4">
               <Card className="lg:col-span-3 p-4 min-h-[480px]">
