@@ -42,7 +42,7 @@ export default function ThroughputChart({ data }: ThroughputChartProps) {
   };
 
   return (
-    <Card className="flex-1 flex flex-col">
+    <Card className="flex-1 flex flex-col min-h-[480px]">
       <CardHeader>
         <CardTitle>Top Sites by PRB Utilization</CardTitle>
       </CardHeader>
