@@ -103,3 +103,4 @@ export default function ThroughputChart({ data }: ThroughputChartProps) {
     </Card>
   );
 }
+
