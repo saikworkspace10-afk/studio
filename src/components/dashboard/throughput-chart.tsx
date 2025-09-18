@@ -54,6 +54,7 @@ export default function ThroughputChart({ data }: ThroughputChartProps) {
                   data={chartData}
                   layout="vertical"
                   margin={{ top: 5, right: 30, left: 20, bottom: 5 }}
+                  barCategoryGap="20%"
                 >
                   <Tooltip
                     cursor={{ fill: 'hsl(var(--muted))' }}
@@ -75,9 +76,8 @@ export default function ThroughputChart({ data }: ThroughputChartProps) {
                     interval={0}
                   />
                   <Bar 
-                    dataKey="prb" 
-                    barSize={16}
-                    shape={(props) => <Rectangle {...props} radius={[0, 4, 4, 0]} />} // Correct radius direction
+                    dataKey="prb"
+                    shape={(props) => <Rectangle {...props} radius={[0, 4, 4, 0]} />}
                   >
                     {chartData.map((entry, index) => (
                         <Cell key={`cell-${index}`} fill={getColor(entry.prb)} />
