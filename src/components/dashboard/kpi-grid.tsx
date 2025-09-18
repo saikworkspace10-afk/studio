@@ -51,7 +51,7 @@ export default function KpiGrid({ data }: KpiGridProps) {
   }
 
   return (
-    <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-5">
+    <div className="grid gap-4 grid-cols-1">
       <KpiCard
         title="Avg. Throughput"
         value={`${aggregateKpis.throughput.toFixed(1)} Mbps`}
