@@ -1,3 +1,4 @@
+
 'use client';
 import {
   BarChart,
@@ -29,7 +30,7 @@ export default function ThroughputChart({ data }: ThroughputChartProps) {
 
   const getColor = (prb: number) => {
     if (prb >= 85) return 'hsl(var(--destructive))';
-    if (prb > 70) return 'hsl(var(--primary))';
+    if (prb > 70) return 'hsl(var(--chart-5))';
     return 'hsl(var(--chart-2))';
   };
 
