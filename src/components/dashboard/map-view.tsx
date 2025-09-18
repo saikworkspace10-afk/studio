@@ -29,6 +29,8 @@ const createIcon = (color: string) => L.icon({
 const redIcon = createIcon('red');
 const greenIcon = createIcon('green');
 const violetIcon = createIcon('violet'); // For predicted sites
+const yellowIcon = createIcon('yellow'); // For non-critical anomalies
+
 
 interface MapContainerWrapperProps {
   onMapReady: (map: L.Map) => void;
@@ -109,9 +111,12 @@ const MapView = ({ region, sites }: MapViewProps) => {
             if (site.prediction_confidence) {
               popupContent += `<br/><b>Confidence:</b> ${(site.prediction_confidence * 100).toFixed(0)}%`;
             }
-        } else if (site.is_anomalous) {
+        } else if (site.prb_util_percent >= 85) {
             icon = redIcon;
-            popupContent = `<b>${site.site_id}</b><br/>PRB Utilization: ${site.prb_util_percent.toFixed(1)}%<br/>Status: Current Anomaly`;
+            popupContent = `<b>${site.site_id}</b><br/>PRB Utilization: ${site.prb_util_percent.toFixed(1)}%<br/>Status: Critical Anomaly`;
+        } else if (site.is_anomalous) {
+            icon = yellowIcon;
+            popupContent = `<b>${site.site_id}</b><br/>PRB Utilization: ${site.prb_util_percent.toFixed(1)}%<br/>Status: Warning / Anomaly`;
         } else {
             icon = greenIcon;
             popupContent = `<b>${site.site_id}</b><br/>PRB Utilization: ${site.prb_util_percent.toFixed(1)}%<br/>Status: Normal`;
