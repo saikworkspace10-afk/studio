@@ -3,24 +3,23 @@
 import * as React from 'react';
 import { Moon, Sun } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { getCookie, setCookie } from 'cookies-next';
 
 export function ThemeToggle() {
-  const [theme, setThemeState] = React.useState<'theme-light' | 'dark' | 'system'>('system');
+  const [theme, setTheme] = React.useState<'light' | 'dark'>('light');
 
   React.useEffect(() => {
-    const isDarkMode = document.documentElement.classList.contains('dark');
-    setThemeState(isDarkMode ? 'dark' : 'theme-light');
+    // On mount, read the cookie and set the state
+    const currentTheme = (getCookie('theme') || 'light') as 'light' | 'dark';
+    setTheme(currentTheme);
+    document.documentElement.className = currentTheme;
   }, []);
 
-  React.useEffect(() => {
-    const isDark =
-      theme === 'dark' ||
-      (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
-    document.documentElement.classList[isDark ? 'add' : 'remove']('dark');
-  }, [theme]);
-
   const toggleTheme = () => {
-    setThemeState(prevTheme => (prevTheme === 'dark' ? 'theme-light' : 'dark'));
+    const newTheme = theme === 'dark' ? 'light' : 'dark';
+    setTheme(newTheme);
+    setCookie('theme', newTheme, { maxAge: 60 * 60 * 24 * 365 }); // Set cookie for 1 year
+    document.documentElement.className = newTheme;
   };
 
   return (
