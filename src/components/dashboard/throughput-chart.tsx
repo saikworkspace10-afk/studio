@@ -13,6 +13,7 @@ import {
 } from 'recharts';
 import { ChartContainer, ChartTooltipContent } from '@/components/ui/chart';
 import type { SiteKpi } from '@/types';
+import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
 
 interface ThroughputChartProps {
   data: SiteKpi[];
@@ -35,24 +36,17 @@ export default function ThroughputChart({ data }: ThroughputChartProps) {
   };
 
   return (
-    <div className="h-full w-full flex flex-col">
-      <h3 className="p-4 pb-2 text-lg font-semibold">
-        Top Sites by PRB Utilization
-      </h3>
-      <div className="flex-grow p-4 pr-6 pt-0 min-h-[300px]">
-        <ChartContainer
-          config={{
-            prb: {
-              label: 'PRB Util. (%)',
-            },
-          }}
-          className="h-full w-full"
-        >
+    <Card className="lg:col-span-1">
+      <CardHeader>
+        <CardTitle>Top Sites by PRB Utilization</CardTitle>
+      </CardHeader>
+      <CardContent className="pl-2 pr-6">
+        <div className="h-[400px] w-full">
           <ResponsiveContainer width="100%" height="100%">
             {chartData.length > 0 ? (
               <BarChart
                 data={chartData}
-                layout="vertical" // Set layout to vertical for a horizontal bar chart
+                layout="vertical"
                 margin={{ top: 10, right: 30, left: 20, bottom: 5 }}
               >
                 <Tooltip
@@ -99,8 +93,8 @@ export default function ThroughputChart({ data }: ThroughputChartProps) {
               </div>
             )}
           </ResponsiveContainer>
-        </ChartContainer>
-      </div>
-    </div>
+        </div>
+      </CardContent>
+    </Card>
   );
 }
