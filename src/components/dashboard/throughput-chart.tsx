@@ -41,19 +41,19 @@ export default function ThroughputChart({ data }: ThroughputChartProps) {
   };
 
   return (
-    <Card className="flex-1 flex flex-col min-h-[480px]">
+    <Card className="flex flex-col min-h-[480px]">
       <CardHeader>
         <CardTitle>Top Sites by PRB Utilization</CardTitle>
       </CardHeader>
       <CardContent className="pl-2 pr-6 flex-1">
-        <ChartContainer config={chartConfig} className="w-full h-full">
+          <ChartContainer config={chartConfig} className="w-full h-full">
             <ResponsiveContainer width="100%" height="100%">
               {chartData.length > 0 ? (
                 <BarChart
                   data={chartData}
                   layout="vertical"
                   margin={{ top: 5, right: 30, left: 20, bottom: 5 }}
-                  barCategoryGap="20%"
+                  barSize={28}
                 >
                   <Tooltip
                     cursor={{ fill: 'hsl(var(--muted))' }}
@@ -71,7 +71,7 @@ export default function ThroughputChart({ data }: ThroughputChartProps) {
                     fontSize={10}
                     tickLine={false}
                     axisLine={false}
-                    width={120} // Give space for long labels
+                    width={120}
                     interval={0}
                   />
                   <Bar 
