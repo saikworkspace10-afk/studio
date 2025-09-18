@@ -24,8 +24,7 @@ export default function ThroughputChart({ data }: ThroughputChartProps) {
     .map((d) => ({
       name: d.site_id,
       prb: parseFloat(d.prb_util_percent.toFixed(1)),
-    }))
-    .reverse();
+    }));
 
   const getColor = (prb: number) => {
     if (prb >= 85) return 'hsl(var(--destructive))';
@@ -51,33 +50,40 @@ export default function ThroughputChart({ data }: ThroughputChartProps) {
             {chartData.length > 0 ? (
               <BarChart
                 data={chartData}
-                layout="vertical"
-                margin={{ top: 5, right: 30, left: 10, bottom: 5 }}
+                margin={{ top: 20, right: 10, left: 0, bottom: 5 }}
               >
                 <Tooltip
                   cursor={{ fill: 'hsl(var(--muted))' }}
                   content={<ChartTooltipContent />}
                 />
-                <XAxis type="number" hide domain={[0, 100]} />
-                <YAxis
-                  type="category"
+                <XAxis
                   dataKey="name"
+                  stroke="hsl(var(--muted-foreground))"
+                  fontSize={10}
+                  tickLine={false}
+                  axisLine={false}
+                  angle={-45}
+                  textAnchor="end"
+                  height={50}
+                  interval={0}
+                />
+                <YAxis
                   stroke="hsl(var(--muted-foreground))"
                   fontSize={12}
                   tickLine={false}
                   axisLine={false}
-                  width={80}
+                  domain={[0, 100]}
                 />
-                <Bar dataKey="prb" radius={[0, 4, 4, 0]} barSize={20}>
-                  {chartData.map((entry, index) => (
+                <Bar dataKey="prb" radius={[4, 4, 0, 0]} barSize={30}>
+                   {chartData.map((entry, index) => (
                       <Cell key={`cell-${index}`} fill={getColor(entry.prb)} />
                     ))}
                   <LabelList
                       dataKey="prb"
-                      position="right"
-                      offset={8}
+                      position="top"
+                      offset={4}
                       className="fill-foreground"
-                      fontSize={12}
+                      fontSize={10}
                       formatter={(value: number) => `${value}%`}
                     />
                 </Bar>
