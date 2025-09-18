@@ -8,7 +8,6 @@ import {
   ResponsiveContainer,
   LabelList,
   Cell,
-  Rectangle,
 } from 'recharts';
 import { ChartContainer, ChartTooltipContent } from '@/components/ui/chart';
 import type { SiteKpi } from '@/types';
@@ -30,8 +29,7 @@ export default function ThroughputChart({ data }: ThroughputChartProps) {
 
   const getColor = (prb: number) => {
     if (prb >= 85) return 'hsl(var(--destructive))';
-    if (prb > 70) return 'hsl(var(--chart-4))';
-    return 'hsl(var(--chart-2))';
+    return 'hsl(var(--primary))';
   };
 
   const chartConfig = {
@@ -53,7 +51,7 @@ export default function ThroughputChart({ data }: ThroughputChartProps) {
                   data={chartData}
                   layout="vertical"
                   margin={{ top: 5, right: 30, left: 20, bottom: 5 }}
-                  barCategoryGap="30%"
+                  barCategoryGap="50%"
                 >
                   <Tooltip
                     cursor={{ fill: 'hsl(var(--muted))' }}
@@ -74,10 +72,7 @@ export default function ThroughputChart({ data }: ThroughputChartProps) {
                     width={120}
                     interval={0}
                   />
-                  <Bar 
-                    dataKey="prb"
-                    shape={(props) => <Rectangle {...props} radius={[0, 4, 4, 0]} />}
-                  >
+                  <Bar dataKey="prb">
                     {chartData.map((entry, index) => (
                         <Cell key={`cell-${index}`} fill={getColor(entry.prb)} />
                       ))}
