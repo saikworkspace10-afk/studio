@@ -30,7 +30,7 @@ export default function ThroughputChart({ data }: ThroughputChartProps) {
 
   const getColor = (prb: number) => {
     if (prb >= 85) return 'hsl(var(--destructive))';
-    if (prb >= 70) return 'hsl(var(--chart-4))';
+    if (prb > 70) return 'hsl(var(--chart-4))';
     return 'hsl(var(--chart-2))';
   };
 
