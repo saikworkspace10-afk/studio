@@ -53,11 +53,11 @@ export default function ThroughputChart({ data }: ThroughputChartProps) {
                 <BarChart
                   data={chartData}
                   layout="vertical"
-                  margin={{ top: 10, right: 30, left: 20, bottom: 5 }}
+                  margin={{ top: 5, right: 30, left: 20, bottom: 5 }}
                 >
                   <Tooltip
                     cursor={{ fill: 'hsl(var(--muted))' }}
-                    content={<ChartTooltipContent />}
+                    content={<ChartTooltipContent indicator="dot" />}
                   />
                   <XAxis 
                     type="number" 
@@ -76,7 +76,6 @@ export default function ThroughputChart({ data }: ThroughputChartProps) {
                   />
                   <Bar 
                     dataKey="prb" 
-                    radius={[4, 4, 0, 0]}
                     barSize={16}
                     shape={(props) => <Rectangle {...props} radius={[0, 4, 4, 0]} />} // Correct radius direction
                   >
