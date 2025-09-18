@@ -35,6 +35,12 @@ export default function ThroughputChart({ data }: ThroughputChartProps) {
     return 'hsl(var(--chart-2))';
   };
 
+  const chartConfig = {
+    prb: {
+      label: "PRB%",
+    },
+  };
+
   return (
     <Card className="lg:col-span-1">
       <CardHeader>
@@ -42,57 +48,59 @@ export default function ThroughputChart({ data }: ThroughputChartProps) {
       </CardHeader>
       <CardContent className="pl-2 pr-6">
         <div className="h-[400px] w-full">
-          <ResponsiveContainer width="100%" height="100%">
-            {chartData.length > 0 ? (
-              <BarChart
-                data={chartData}
-                layout="vertical"
-                margin={{ top: 10, right: 30, left: 20, bottom: 5 }}
-              >
-                <Tooltip
-                  cursor={{ fill: 'hsl(var(--muted))' }}
-                  content={<ChartTooltipContent />}
-                />
-                 <XAxis 
-                  type="number" 
-                  domain={[0, 100]} 
-                  hide 
-                />
-                <YAxis
-                  dataKey="name"
-                  type="category"
-                  stroke="hsl(var(--muted-foreground))"
-                  fontSize={10}
-                  tickLine={false}
-                  axisLine={false}
-                  width={120} // Give space for long labels
-                  interval={0}
-                />
-                <Bar 
-                  dataKey="prb" 
-                  radius={[4, 4, 0, 0]}
-                  barSize={20}
-                  shape={(props) => <Rectangle {...props} radius={[0, 4, 4, 0]} />} // Correct radius direction
+          <ChartContainer config={chartConfig} className="w-full h-full">
+            <ResponsiveContainer width="100%" height="100%">
+              {chartData.length > 0 ? (
+                <BarChart
+                  data={chartData}
+                  layout="vertical"
+                  margin={{ top: 10, right: 30, left: 20, bottom: 5 }}
                 >
-                   {chartData.map((entry, index) => (
-                      <Cell key={`cell-${index}`} fill={getColor(entry.prb)} />
-                    ))}
-                  <LabelList
-                      dataKey="prb"
-                      position="right"
-                      offset={8}
-                      className="fill-foreground"
-                      fontSize={10}
-                      formatter={(value: number) => `${value}%`}
-                    />
-                </Bar>
-              </BarChart>
-            ) : (
-              <div className="flex items-center justify-center h-full text-muted-foreground">
-                No sites with high utilization in this region.
-              </div>
-            )}
-          </ResponsiveContainer>
+                  <Tooltip
+                    cursor={{ fill: 'hsl(var(--muted))' }}
+                    content={<ChartTooltipContent />}
+                  />
+                  <XAxis 
+                    type="number" 
+                    domain={[0, 100]} 
+                    hide 
+                  />
+                  <YAxis
+                    dataKey="name"
+                    type="category"
+                    stroke="hsl(var(--muted-foreground))"
+                    fontSize={10}
+                    tickLine={false}
+                    axisLine={false}
+                    width={120} // Give space for long labels
+                    interval={0}
+                  />
+                  <Bar 
+                    dataKey="prb" 
+                    radius={[4, 4, 0, 0]}
+                    barSize={20}
+                    shape={(props) => <Rectangle {...props} radius={[0, 4, 4, 0]} />} // Correct radius direction
+                  >
+                    {chartData.map((entry, index) => (
+                        <Cell key={`cell-${index}`} fill={getColor(entry.prb)} />
+                      ))}
+                    <LabelList
+                        dataKey="prb"
+                        position="right"
+                        offset={8}
+                        className="fill-foreground"
+                        fontSize={10}
+                        formatter={(value: number) => `${value}%`}
+                      />
+                  </Bar>
+                </BarChart>
+              ) : (
+                <div className="flex items-center justify-center h-full text-muted-foreground">
+                  No sites with high utilization in this region.
+                </div>
+              )}
+            </ResponsiveContainer>
+          </ChartContainer>
         </div>
       </CardContent>
     </Card>
