@@ -8,6 +8,7 @@ import {
   ResponsiveContainer,
   LabelList,
   Cell,
+  Rectangle,
 } from 'recharts';
 import { ChartContainer, ChartTooltipContent } from '@/components/ui/chart';
 import type { SiteKpi } from '@/types';
@@ -19,7 +20,7 @@ interface ThroughputChartProps {
 export default function ThroughputChart({ data }: ThroughputChartProps) {
   const chartData = data
     .filter(d => d.is_anomalous || d.prb_util_percent > 75)
-    .sort((a, b) => b.prb_util_percent - a.prb_util_percent)
+    .sort((a, b) => a.prb_util_percent - b.prb_util_percent) // Sort ascending for horizontal display
     .slice(0, 10)
     .map((d) => ({
       name: d.site_id,
@@ -50,38 +51,41 @@ export default function ThroughputChart({ data }: ThroughputChartProps) {
             {chartData.length > 0 ? (
               <BarChart
                 data={chartData}
-                margin={{ top: 20, right: 10, left: 0, bottom: 5 }}
+                layout="vertical" // Set layout to vertical for a horizontal bar chart
+                margin={{ top: 10, right: 30, left: 20, bottom: 5 }}
               >
                 <Tooltip
                   cursor={{ fill: 'hsl(var(--muted))' }}
                   content={<ChartTooltipContent />}
                 />
-                <XAxis
+                 <XAxis 
+                  type="number" 
+                  domain={[0, 100]} 
+                  hide 
+                />
+                <YAxis
                   dataKey="name"
+                  type="category"
                   stroke="hsl(var(--muted-foreground))"
                   fontSize={10}
                   tickLine={false}
                   axisLine={false}
-                  angle={-45}
-                  textAnchor="end"
-                  height={50}
+                  width={120} // Give space for long labels
                   interval={0}
                 />
-                <YAxis
-                  stroke="hsl(var(--muted-foreground))"
-                  fontSize={12}
-                  tickLine={false}
-                  axisLine={false}
-                  domain={[0, 100]}
-                />
-                <Bar dataKey="prb" radius={[4, 4, 0, 0]} barSize={30}>
+                <Bar 
+                  dataKey="prb" 
+                  radius={[4, 4, 0, 0]}
+                  barSize={20}
+                  shape={(props) => <Rectangle {...props} radius={[0, 4, 4, 0]} />} // Correct radius direction
+                >
                    {chartData.map((entry, index) => (
                       <Cell key={`cell-${index}`} fill={getColor(entry.prb)} />
                     ))}
                   <LabelList
                       dataKey="prb"
-                      position="top"
-                      offset={4}
+                      position="right"
+                      offset={8}
                       className="fill-foreground"
                       fontSize={10}
                       formatter={(value: number) => `${value}%`}
