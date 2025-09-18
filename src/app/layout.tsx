@@ -11,7 +11,7 @@ import { cn } from '@/lib/utils';
 
 export const metadata: Metadata = {
   title: 'TelcoInsights',
-  description: 'Network Development & Optimization Prototype',
+  description: 'AI-Powered Network Insights',
 };
 
 export default function RootLayout({

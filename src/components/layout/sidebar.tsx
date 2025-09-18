@@ -33,7 +33,7 @@ export default function AppSidebar() {
           <Bot className="h-8 w-8 text-primary" />
           <div className="flex flex-col">
             <h2 className="text-lg font-semibold">TelcoInsights</h2>
-            <p className="text-xs text-muted-foreground">NDOP Prototype</p>
+            <p className="text-xs text-muted-foreground">Network Intelligence</p>
           </div>
         </div>
         <SidebarTrigger />

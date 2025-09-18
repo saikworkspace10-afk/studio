@@ -34,15 +34,8 @@ export default function Dashboard() {
       <div className="flex h-full flex-col">
         <AppHeader region={region} setRegion={setRegion} />
         <main className="flex-1 space-y-4 overflow-y-auto p-4 md:p-8 pt-6">
-          <div className="space-y-1">
-            <h2 className="text-3xl font-bold tracking-tight">TelcoInsights</h2>
-            <p className="text-muted-foreground">
-              Network Development & Optimization Prototype
-            </p>
-          </div>
-          <div className="space-y-4">
-             <KpiGrid data={filteredKpiData} />
-            <div className="grid grid-cols-1 lg:grid-cols-5 gap-4">
+          <KpiGrid data={filteredKpiData} />
+          <div className="grid grid-cols-1 lg:grid-cols-5 gap-4">
               <Card className="lg:col-span-3 p-4 min-h-[480px]">
                 <MapView region={region} sites={filteredKpiData} />
               </Card>
@@ -50,7 +43,6 @@ export default function Dashboard() {
                 <ThroughputChart data={filteredKpiData} />
               </div>
             </div>
-          </div>
         </main>
       </div>
     </SidebarInset>
