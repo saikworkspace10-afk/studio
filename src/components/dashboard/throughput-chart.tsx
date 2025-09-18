@@ -42,13 +42,12 @@ export default function ThroughputChart({ data }: ThroughputChartProps) {
   };
 
   return (
-    <Card className="lg:col-span-1">
+    <Card className="flex-1 flex flex-col">
       <CardHeader>
         <CardTitle>Top Sites by PRB Utilization</CardTitle>
       </CardHeader>
-      <CardContent className="pl-2 pr-6">
-        <div className="h-[400px] w-full">
-          <ChartContainer config={chartConfig} className="w-full h-full">
+      <CardContent className="pl-2 pr-6 flex-1">
+        <ChartContainer config={chartConfig} className="w-full h-full min-h-[200px]">
             <ResponsiveContainer width="100%" height="100%">
               {chartData.length > 0 ? (
                 <BarChart
@@ -78,7 +77,7 @@ export default function ThroughputChart({ data }: ThroughputChartProps) {
                   <Bar 
                     dataKey="prb" 
                     radius={[4, 4, 0, 0]}
-                    barSize={20}
+                    barSize={16}
                     shape={(props) => <Rectangle {...props} radius={[0, 4, 4, 0]} />} // Correct radius direction
                   >
                     {chartData.map((entry, index) => (
@@ -101,7 +100,6 @@ export default function ThroughputChart({ data }: ThroughputChartProps) {
               )}
             </ResponsiveContainer>
           </ChartContainer>
-        </div>
       </CardContent>
     </Card>
   );
