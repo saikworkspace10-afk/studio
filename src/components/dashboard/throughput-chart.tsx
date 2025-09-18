@@ -1,4 +1,3 @@
-
 'use client';
 import {
   BarChart,
@@ -54,7 +53,7 @@ export default function ThroughputChart({ data }: ThroughputChartProps) {
                   data={chartData}
                   layout="vertical"
                   margin={{ top: 5, right: 30, left: 20, bottom: 5 }}
-                  barSize={28}
+                  barCategoryGap="30%"
                 >
                   <Tooltip
                     cursor={{ fill: 'hsl(var(--muted))' }}
@@ -69,7 +68,7 @@ export default function ThroughputChart({ data }: ThroughputChartProps) {
                     dataKey="name"
                     type="category"
                     stroke="hsl(var(--muted-foreground))"
-                    fontSize={10}
+                    fontSize={12}
                     tickLine={false}
                     axisLine={false}
                     width={120}
@@ -87,7 +86,7 @@ export default function ThroughputChart({ data }: ThroughputChartProps) {
                         position="right"
                         offset={8}
                         className="fill-foreground"
-                        fontSize={10}
+                        fontSize={12}
                         formatter={(value: number) => `${value}%`}
                       />
                   </Bar>
@@ -103,4 +102,3 @@ export default function ThroughputChart({ data }: ThroughputChartProps) {
     </Card>
   );
 }
-
