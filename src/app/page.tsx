@@ -42,11 +42,13 @@ export default function Dashboard() {
           </div>
           <div className="space-y-4">
              <KpiGrid data={filteredKpiData} />
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-              <Card className="lg:col-span-2 p-4 min-h-[480px]">
+            <div className="grid grid-cols-1 lg:grid-cols-5 gap-4">
+              <Card className="lg:col-span-3 p-4 min-h-[480px]">
                 <MapView region={region} sites={filteredKpiData} />
               </Card>
-              <ThroughputChart data={filteredKpiData} />
+              <div className="lg:col-span-2">
+                <ThroughputChart data={filteredKpiData} />
+              </div>
             </div>
           </div>
         </main>
