@@ -33,13 +33,15 @@ export default function Dashboard() {
     <SidebarInset>
       <div className="flex h-full flex-col">
         <AppHeader region={region} setRegion={setRegion} />
-        <main className="flex-1 grid grid-cols-1 lg:grid-cols-5 gap-4 p-4 md:p-8">
-            <Card className="lg:col-span-3 p-4 min-h-[480px]">
-              <MapView region={region} sites={filteredKpiData} />
-            </Card>
-            <div className="lg:col-span-2 flex flex-col gap-4">
-              <KpiGrid data={filteredKpiData} />
-              <ThroughputChart data={filteredKpiData} />
+        <main className="flex-1 space-y-4 p-4 md:p-8">
+            <KpiGrid data={filteredKpiData} />
+            <div className="grid grid-cols-1 lg:grid-cols-5 gap-4">
+                <Card className="lg:col-span-3 p-4 min-h-[480px]">
+                    <MapView region={region} sites={filteredKpiData} />
+                </Card>
+                <div className="lg:col-span-2">
+                    <ThroughputChart data={filteredKpiData} />
+                </div>
             </div>
         </main>
       </div>
