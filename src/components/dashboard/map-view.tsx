@@ -41,7 +41,8 @@ const MapContainerWrapper = memo(({ onMapReady }: MapContainerWrapperProps) => {
 
   useEffect(() => {
     let mapInstance: L.Map | null = null;
-    if (mapRef.current && !mapRef.current.hasChildNodes()) { // Prevent re-initialization
+    // Prevent re-initialization: only run if the map container is empty
+    if (mapRef.current && !mapRef.current.hasChildNodes()) { 
       mapInstance = L.map(mapRef.current, {
         center: [20.5937, 78.9629],
         zoom: 5,
@@ -62,7 +63,7 @@ const MapContainerWrapper = memo(({ onMapReady }: MapContainerWrapperProps) => {
       }
     };
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, []); // Empty dependency array ensures this runs only once on mount
 
   return <div ref={mapRef} className="h-full w-full z-0" />;
 });
