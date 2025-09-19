@@ -29,7 +29,7 @@ const createIcon = (color: string) => L.icon({
 const redIcon = createIcon('red');
 const greenIcon = createIcon('green');
 const violetIcon = createIcon('violet'); // For predicted sites
-const orangeIcon = createIcon('orange'); // For non-critical anomalies
+const yellowIcon = createIcon('yellow'); // For non-critical anomalies
 
 
 interface MapContainerWrapperProps {
@@ -116,7 +116,7 @@ const MapView = ({ region, sites }: MapViewProps) => {
             icon = redIcon;
             popupContent = `<b>${site.site_id}</b><br/>PRB Utilization: ${site.prb_util_percent.toFixed(1)}%<br/>Status: Critical Anomaly`;
         } else if (site.is_anomalous) {
-            icon = orangeIcon;
+            icon = yellowIcon;
             popupContent = `<b>${site.site_id}</b><br/>PRB Utilization: ${site.prb_util_percent.toFixed(1)}%<br/>Status: Warning / Anomaly`;
         } else {
             icon = greenIcon;
@@ -136,3 +136,4 @@ const MapView = ({ region, sites }: MapViewProps) => {
 };
 
 export default memo(MapView);
+
